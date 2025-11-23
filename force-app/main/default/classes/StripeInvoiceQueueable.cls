@@ -29,7 +29,9 @@ public class StripeInvoiceQueueable implements Queueable, Database.AllowsCallout
                     ? 'Paid'
                     : invoiceData.get('status') == 'draft' ? 'Draft' : 'Awaiting Payment';
 
+                StripeTriggerHandler.enableBypass('Invoice__c');
                 upsert inv Stripe_Invoice_ID__c;
+                StripeTriggerHandler.disableBypass('Invoice__c');
             } else {
                 System.debug('Failed to fetch invoice. Status Code: ' + res.getStatusCode());
                 throw new CalloutException('Failed to fetch invoice from Stripe. Status Code: ' + res.getStatusCode());
