@@ -1,0 +1,22 @@
+.chart-container {
+    position: relative;
+    height: 460px;
+    width: 100%;
+    padding: 1rem; /* add inner spacing like standard cards */
+    box-sizing: border-box;
+}
+
+.status-chart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Keep Salesforce's native card styling */
+.slds-card__body {
+    padding: 0 !important; /* remove double padding (we're controlling inside chart-container) */
+}
+
+.slds-card__header-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}

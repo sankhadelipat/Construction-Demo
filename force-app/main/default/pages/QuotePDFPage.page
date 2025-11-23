@@ -1,0 +1,699 @@
+<apex:page renderAs="pdf" standardController="Quote" extensions="QuotePDFExtension" action="{!initPublicFiles}" showHeader="false" sidebar="false" applyBodyTag="false" applyHtmlTag="false"
+           docType="html-5.0">
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                margin-top: 90px;
+                margin-bottom: 50px;
+                margin-left: 1cm;
+                margin-right: 1cm;
+                @top-left {
+                content: element(header);
+                }
+                @bottom-right {
+                content: element(footer);
+                }
+                }
+                div.header {
+                padding: 10px;
+                position: running(header);
+                width: 100%;
+                }
+                div.footer {
+                display: block;
+                padding: 5px;
+                position: running(footer);
+                }
+                .pagenumber:before {
+                content: counter(page);
+                }
+                .pagecount:before {
+                content: counter(pages);
+                }
+                .page-break {
+                page-break-before: always;
+                }
+                body {
+                font-family: Arial, sans-serif;
+                font-size: 11px;
+                color: #555555;
+                padding-left: 10px;
+                }
+                .flex-table {
+                width: 100%;
+                border-collapse: collapse;
+                }
+                .w-half {
+                width: 50%;
+                }
+                th, td {
+                vertical-align: top;
+                }
+                .price-table {
+                margin: 20px 0;
+                width: 100%;
+                border-collapse: collapse;
+                }
+                .price-table thead tr {
+                background-color: #767676;
+                color: white;
+                }
+                .price-table thead tr td {
+                border: 0.5px solid #767676;
+                }
+                .price-table tbody tr td {
+                border-bottom: 0.5px solid #333333;
+                border-left: 0.5px solid #333333;
+                border-right: 0.5px solid #333333;
+                }
+                .price-table td {
+                padding: 4px;
+                }
+                .loose-table {
+                border-collapse: collapse;
+                width: 100%;
+                }
+                .loose-table td {
+                padding-bottom: 10px;
+                }
+                .compact-table {
+                border-collapse: collapse;
+                width: 100%;
+                }
+                .label {
+                text-align: left;
+                width: 100px;
+                color: #333333;
+                }
+                .value {
+                text-align: left;
+                }
+                .heading {
+                font-size: 12px;
+                color: #333333;
+                background-color: #dee5ec;
+                padding: 5px;
+                }
+                .list-heading {
+                display: inline-block;
+                }
+                .line {
+                border-top: 1px solid #333;
+                width: 100%;
+                }
+                .thumbnail-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                }
+                .thumbnail-cell {
+                width: 160px;
+                vertical-align: top;
+                text-align: center;
+                margin: 5px 0;
+                page-break-inside: avoid;
+                }
+                .thumbnail-img {
+                max-width: 120px;
+                max-height: 90px;
+                margin-bottom: 5px;
+                }
+                .terms-list {
+                counter-reset: section;
+                list-style-type: none;
+                }
+                .terms-list li {
+                margin-left: -40px;
+                list-style-position: inside;
+                }
+                .terms-list li::before {
+                counter-increment: section;
+                content: counters(section, ".") ". ";
+                }
+                .terms-list li ol {
+                counter-reset: subsection;
+                list-style-type: none;
+                }
+                .terms-list li ol li {
+                list-style-position: inside;
+                }
+                .terms-list li ol li::before {
+                counter-increment: subsection;
+                content: counters(section, ".") "." counters(subsection, ".") " ";
+                }
+                .custom-bullet-list {
+                padding-left: 20px;
+                }
+                .custom-bullet-list p {
+                position: relative;
+                padding-left: 15px;
+                margin: 0;
+                }
+                .custom-bullet-list p::before {
+                content: "•";
+                position: absolute;
+                left: 0;
+                top: -2px;
+                font-size: 16px;
+                }
+                .terms-list-2 {
+                counter-reset: section 4;
+                list-style-type: none;
+                }
+                .terms-list-2 li {
+                margin-left: -40px;
+                list-style-position: inside;
+                }
+                .terms-list-2 li::before {
+                counter-increment: section;
+                content: counters(section, ".") ". ";
+                }
+                .terms-list-2 li ol {
+                counter-reset: subsection;
+                list-style-type: none;
+                }
+                .terms-list-2 li ol li {
+                list-style-position: inside;
+                }
+                .terms-list-2 li ol li::before {
+                counter-increment: subsection;
+                content: counters(section, ".") "." counters(subsection, ".") " ";
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <img src="{!$Resource.EuroCladLogo}" alt="Euroclad" style="width: 240px; height: auto;"/>
+            </div>
+            
+            <div class="footer">
+                <p align="right">
+                    Page <span class="pagenumber" /> of <span class="pagecount" />
+                </p>
+                <!-- <table width="100%">
+<tr>
+<td align="left">
+<img src="{!$Resource.EuroCladLogo}" alt="Euroclad" style="width: 240px; height: auto;" />
+</td>
+</tr>
+</table> -->
+            </div>
+            
+            <table class="flex-table" style="margin-bottom: 20px">
+                <tr>
+                    <td class="w-half">
+                        <table class="loose-table">
+                            <tr>
+                                <td class="label">Company Address</td>
+                                <td class="value">AU</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Quote Number</td>
+                                <td class="value">{!Quote.QuoteNumber}</td>
+                            </tr>
+                            <tr style="height: 20px;"></tr>
+                            <tr>
+                                <td class="label">Prepared By</td>
+                                <td class="value">{!Quote.Owner.Name}</td>
+                            </tr>
+                            <!-- <tr>
+<td class="label">Phone</td>
+<td class="value">{!Quote.Owner.Phone}</td>
+</tr> -->
+                            <tr>
+                                <td class="label">Email</td>
+                                <td class="value">{!Quote.Owner.Email}</td>
+                            </tr>
+                            <tr style="height: 20px;"></tr>
+                            <tr style="height: 20px;"></tr>
+                            <tr>
+                                <td class="label">Quote To Name</td>
+                                <td class="value">{!Quote.BillingName}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Quote To</td>
+                                <td class="value">
+                                    {!IF(NOT(ISBLANK(opp.Site_Address__Street__s)), opp.Site_Address__Street__s & ', ', '')} {!IF(NOT(ISBLANK(opp.Site_Address__City__s)),
+                                    opp.Site_Address__City__s & ', ', '')} {!IF(NOT(ISBLANK(opp.Site_Address__StateCode__s)), opp.Site_Address__StateCode__s
+                                    & ', ', '')} {!IF(NOT(ISBLANK(opp.Site_Address__PostalCode__s)), opp.Site_Address__PostalCode__s & ', ', '')} {!IF(NOT(ISBLANK(opp.Site_Address__CountryCode__s)),
+                                    opp.Site_Address__CountryCode__s, '')}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="w-half">
+                        <table class="loose-table">
+                            <tr>
+                                <td class="label">Created Date</td>
+                                <td class="value">
+                                    <apex:outputText value="{0, date, dd/MM/yyyy}">
+                                        <apex:param value="{!Quote.CreatedDate}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label">Expiration Date</td>
+                                <td class="value">
+                                    <apex:outputText value="{0, date, dd/MM/yyyy}">
+                                        <apex:param value="{!Quote.ExpirationDate}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr style="height: 20px"></tr>
+                            <tr>
+                                <td class="label">Contact Name</td>
+                                <td class="value">{!Quote.Contact.Name}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Phone</td>
+                                <td class="value">{!Quote.Phone}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Email</td>
+                                <td class="value">{!Quote.Email}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            
+            <div>
+                <p>Dear {!Quote.Contact.Name},</p>
+                <p>Euroclad thank you for the opportunity to price the roofing and cladding works at your {!IF(NOT(ISBLANK(opp.Site_Address__City__s)), opp.Site_Address__City__s & ', ', '')} {!IF(NOT(ISBLANK(opp.Site_Address__StateCode__s)),
+                    opp.Site_Address__StateCode__s, '')} project.</p>
+                <p>As a company , we carry a Queensland Roof and Wall Cladding QBCC licence (#1283171) and NSW Roof Plumbing licence (#276164C)
+                    and are well resourced with expert management, site foremen, leaders and on-site skilled tradesmen.</p>
+                <p>Please be aware that it is subject to council approval and is valid for 90 days only. In our costing's we have included materials
+                    for a high-quality finish to ensure the maximum life achievable with quality Euroclad cladding. We have applied only the
+                    best construction methods.
+                </p>
+                <p>Please do not hesitate to contact me should you require any further information.</p>
+                <p>Kind regards,</p>
+                <table class="compact-table">
+                    <tr>
+                        <td>Nathan Pilkington</td>
+                    </tr>
+                    <tr>
+                        <td>Managing Director</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Grouped Items Section -->
+            <br/>
+            <br/>
+            <apex:variable var="groupNumber" value="{!1}" />
+            
+            <apex:repeat value="{!groupedQuoteItems}" var="group">
+                <apex:repeat value="{!group.items}" var="item" rows="1">
+                    <h3>0{!groupNumber} - {!group.quoteItemName}</h3>
+                </apex:repeat>   
+                <table class="price-table" style="margin-top: -4px;">
+                    <thead>
+                        <tr>
+                            <td style="width: 2%;">SL No.</td>
+                            <td style="width: 80%">Description</td>
+                            <td style="width: 9%">Qty/Unit</td>
+                            <td style="width: 9%">Total Project Cost</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <apex:variable var="rowNumber" value="{!1}" />
+                        <apex:repeat value="{!group.items}" var="item">
+                            <tr>
+                                <td style="width: 2%">{!rowNumber}</td>
+                                <td style="width: 80%">{!item.Description1__c}</td>
+                                <td style="width: 100px">{!item.Total_Project_Area__c}</td>
+                                <td style="width: 100px">
+                                    <span style="white-space: nowrap;">
+                                        <span>$</span>
+                                        <apex:outputText value="{0, number, #,##0.00}">
+                                            <apex:param value="{!IF(ISNULL(item.Discount_Price__c), item.Final_Quote_Price__c, item.Discounted_Final_Quote_Price__c)}" />
+                                        </apex:outputText>
+                                    </span>
+                                </td>
+                            </tr>
+                            <apex:variable var="rowNumber" value="{!rowNumber + 1}" />
+                        </apex:repeat>
+                    </tbody>
+                </table>
+                <table class="flex-table" style="margin-top: -10px;">
+                    <tr>
+                        <td style="width: 70%"></td>
+                        <td style="width: 30%">
+                            <table class="flex-table">
+                                <tr>
+                                    <td style="width: 30%;">Total:</td>
+                                    <td style="text-align: left;">
+                                        $<apex:outputText value="{0, number, #,##0.00}">
+                                        <apex:param value="{!group.groupTotal}" />
+                                        </apex:outputText>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <div class="line" style="margin: 30px 0;"></div>
+                <apex:variable var="groupNumber" value="{!groupNumber + 1}" />
+            </apex:repeat>
+            
+            <!-- <table class="flex-table">
+<tr>
+<td style="width: 70%;"></td>
+<td>
+<table class="loose-table">
+<tr>
+<td class="label">Total Price:</td>
+<td class="value">${!Quote.Final_Quoted_Price__c}</td>
+</tr>
+</table>
+</td>
+</tr>
+</table> -->
+            <table class="flex-table">
+                <tr>
+                    <td style="width: 70%;"></td>
+                    <td>
+                        <table class="loose-table">
+                            <tr>
+                                <td class="label">Total Price:</td>
+                                <td class="value">
+                                    $<apex:outputText value="{0, number, #,##0.00}">
+                                    <apex:param value="{!Quote.Final_Quoted_Price__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label">GST:</td>
+                                <td class="value">
+                                    $<apex:outputText value="{0, number, #,##0.00}">
+                                    <apex:param value="{!Quote.GST_Amount__c}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label">Final Quoted Price:</td>
+                                <td class="value">
+                                    $<apex:outputText value="{0, number, #,##0.00}">
+                                    <apex:param value="{!IF(ISNULL(Quote.Discount_Price__c), Quote.Final_Quoted_Price_2__c, Quote.Final_Quoted_Price_3__c)}" />
+                                    </apex:outputText>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="label">Payment Terms:</td>
+                                <td class="value">Deposit</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Quote Validity:</td>
+                                <td class="value">90 days</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            
+            <apex:outputPanel rendered="{!NOT(ISNULL(quote.AccountId))}">
+                <div class="page-break"></div>
+                
+                <p class="heading">
+                    <apex:outputText value="Plans & Reference Images" />
+                </p>
+                
+                <!--apex:outputPanel rendered="{!accountFiles.size > 0}">
+                    <table class="thumbnail-table">
+                        <tr>
+                            <apex:variable var="columnCount" value="{!0}" />
+                            <apex:repeat value="{!accountFiles}" var="file">
+                                <td class="thumbnail-cell">
+                                    <apex:outputLink value="{!file.viewUrl}" target="_blank">
+                                        <img src="{!file.thumbnailUrl}" class="thumbnail-img" alt="{!file.name}" title="Click to view full size" />
+                                    </apex:outputLink>
+                                    <div>{!file.name}</div>
+                                    <div style="font-size: 10px;">{!file.size} KB</div>
+                                    <div style="font-size: 10px;">
+                                        <apex:outputPanel rendered="{!file.isImage}">
+                                            <apex:outputLink value="{!file.viewUrl}" target="_blank">Preview</apex:outputLink> | {!' '}
+                                        </apex:outputPanel>
+                                        <apex:outputLink value="{!file.downloadUrl}" target="_blank">Download</apex:outputLink>
+                                    </div>
+                                </td>
+                                <apex:variable var="columnCount" value="{!columnCount + 1}" />
+                                <apex:outputPanel rendered="{!MOD(columnCount, 4) == 0}">
+                                    
+                                    <br/>
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </tr>
+                    </table>
+                </apex:outputPanel-->
+
+                <apex:outputPanel rendered="{!accountFiles.size > 0}">
+                    <table class="thumbnail-table">
+                        <tr>
+                            <apex:variable var="columnCount" value="{!0}" />
+                            <apex:repeat value="{!accountFiles}" var="file">
+                                <td class="thumbnail-cell" style="text-align: center; vertical-align: top; width: 120px; padding: 10px;">
+                <apex:outputLink value="{!file.viewUrl}" target="_blank">
+                    <apex:image value="{!IF(file.isImage, file.thumbnailUrl, '/resource/DefaultPDFThumbnail')}" 
+                        alt="{!file.name}" 
+                        title="Click to view full size"
+                        style="{!IF(file.isImage, 'max-width: 100px; height: auto;', 'width: 40px; height: 50px;')}" />
+                </apex:outputLink>
+                <div style="font-size: 10px; word-wrap: break-word; padding-top: 4px;">{!file.name}</div>
+                <div style="font-size: 9px;">{!file.size} KB</div>
+                <div style="font-size: 9px;">
+                    <apex:outputPanel rendered="{!file.isImage}">
+                        <apex:outputLink value="{!file.viewUrl}" target="_blank">Preview</apex:outputLink> |
+                    </apex:outputPanel>
+                    <apex:outputLink value="{!file.downloadUrl}" target="_blank">Download</apex:outputLink>
+                </div>
+            </td>
+                                <apex:variable var="columnCount" value="{!columnCount + 1}" />
+                                <apex:outputPanel rendered="{!MOD(columnCount, 4) == 0}">
+                                  
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </tr>
+                    </table>
+                </apex:outputPanel>
+
+                
+                <apex:outputPanel rendered="{!accountFiles.size == 0}">
+                    <p>No files or attachments found for this quote.</p>
+                </apex:outputPanel>
+            </apex:outputPanel>
+            
+            <div class="page-break"></div>
+            
+            <img src="{!$Resource.EuroCladQuoteImage}" alt="Euroclad" style="width: 100%; height: auto;"/>
+            
+            <p class="heading">
+                <apex:outputText value="Terms & Conditions" />
+            </p>
+            
+            <table class="flex-table">
+                <tr>
+                    <td style="padding-right: 10px;">
+                        <h2 class="list-heading">
+                            <apex:outputText value="EUROCLAD – GENERAL TERMS & CONDITIONS" />
+                        </h2>
+                        <p><i>(Effective from February 2025 )</i></p>
+                        <div class="line"></div>
+                        
+                        <ol class="terms-list">
+                            <li>
+                                <h3 class="list-heading">PAYMENT TERMS</h3>
+                                <ol>
+                                    <li>A <strong>deposit of up to 20%</strong> may be required where the value of work performed offsite <strong>exceeds 50% of the contract price</strong>, in
+                                        accordance with <strong>QBCC regulations</strong>.</li>
+                                    <li>Many Euroclad products require <strong>imported materials (e.g., metal coils) or custom fabrication</strong>, meaning they <strong>cannot be returned
+                                        or resold</strong> once production has commenced.</li>
+                                    <li>Progress claims are issued <strong>fortnightly</strong> and payable <strong>within 15 days</strong> from the invoice date.</li>
+                                    <li>Prices are based on <strong>LME and USD exchange rates</strong>; Euroclad reserves the right to <strong>re-quote due to fluctuations</strong> beyond our
+                                        control.</li>
+                                    <li>Late payments will incur <strong>2% interest per month</strong>. Any overdue invoices exceeding <strong>30 days</strong> may result in <strong>work suspension
+                                        without liability</strong>.
+                                    </li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="SCOPE OF WORK & VARIATIONS" />
+                                </h3>
+                                <ol>
+                                    <li>Work will be completed as per the <strong>approved architectural drawings</strong> provided.</li>
+                                    <li> If structural drawings <strong>differ from the architectural plans</strong>, variations will apply at the <strong>quoted m² rate</strong>.</li>
+                                    <li> Any modifications, additional work, or changes to the agreed scope must be approved <strong>in writing</strong> prior to commencement.
+                                        Verbal instructions will not be accepted.</li>
+                                    <li>Additional work caused by site conditions or builder errors will be charged at <strong>Euroclad’s standard variation rates</strong>.</li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">EXCLUSIONS</h3>
+                                <div>
+                                    <p style="margin-top: 0;">3.1 This quote is based strictly on the scope outlined above. Any items not explicitly listed are deemed <strong>excluded</strong> and may result
+                                        in variations.Unless <strong>explicitly stated in writing</strong>, the following are <strong>excluded</strong> from the contract:</p>
+                                    <div class="custom-bullet-list">
+                                        <p><strong>Travel expenses during peak periods.</strong></p>
+                                        <p><strong>Living away from home allowance of $80/day per employee</strong> for away work.</p>
+                                        <p><strong>Accommodation Requirements:</strong> The builder must provide each Euroclad employee with a <strong>clean individual room</strong>, including <strong>clean
+                                            bedding and proper facilities</strong>. Shared rooms will <strong>not be accepted.</strong></p>
+                                        <p><strong>Structural framing, insulation, scaffolding, height access equipment (EWP, edge protection, hoisting).</strong></p>
+                                        <p><strong>Road closures, traffic control, council/state permits.</strong></p>
+                                        <p><strong>Site access preparation, on-site power, and parking fees.</strong></p>
+                                        <p><strong>Repairs to other trades’ work or existing structures.</strong></p>
+                                    </div>
+                                </div>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="SITE ACCESS & WORKING CONDITIONS" />
+                                </h3>
+                                <ol>
+                                    <li>The builder must provide <strong>unrestricted and permanent scaffold access</strong> for installation in all areas.</li>
+                                    <li>Any required <strong>alternative access (e.g., EWPs, scissor lifts)</strong> will incur additional charges.</li>
+                                    <li>Work is scheduled during <strong>standard hours (Mon–Fri, 6:30AM–3:00 PM).</strong></li>
+                                    <li>Work outside these hours will be charged at the <strong>applicable overtime rates.</strong></li>
+                                    <li>If access is delayed or insufficient, or other trades prevent timely installation, additional mobilisation and stand-down
+                                        costs will apply.</li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                        </ol>
+                    </td>
+                    
+                    <td style="padding-left: 10px;">
+                        <div class="line"></div>
+                        
+                        <ol class="terms-list-2" start="5">
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="INSTALLATION STANDARDS & SITE CONDITIONS" />
+                                </h3>
+                                <div>
+                                    <p style="margin-top: 0;">5.1 The price assumes:</p>
+                                    <div class="custom-bullet-list">
+                                        <p>Structural elements allow for<strong> an 80mm cladding zone.</strong></p>
+                                        <p>Cladding installation follows <strong>GRIDs and RLs.</strong></p>
+                                        <p>Structural tolerances do not exceed <strong>+/- 10mm.</strong> 5.2 If tolerances exceed this limit, Euroclad will <strong>follow the existing
+                                            structure</strong> unless instructed otherwise. 5.3 Additional adjustments will be charged at <strong>labour rates plus materials
+                                            cost (+20%).</strong></p>
+                                    </div>
+                                </div>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="MOBILISATION & DELAYS" />
+                                </h3>
+                                <ol>
+                                    <li>Pricing is based on <strong>one mobilisation.</strong> Additional mobilisations will incur extra charges.</li>
+                                    <li>If site conditions or builder-caused delays result in additional stand-down, re-mobilisation, or extended hire costs, these
+                                        will be invoiced as variations.</li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value=" PRICING VALIDITY & HOARDING REQUIREMENTS" />
+                                </h3>
+                                <ol>
+                                    <li>This quote is valid for <strong>90 days.</strong></li>
+                                    <li>The principal contractor must provide <strong>protection for non-Euroclad roofing</strong> when our team is working above it.</li>
+                                    <li>Hoarding or overhead protection for public safety is <strong>the builder’s responsibility.</strong></li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="ENGINEERING & MATERIAL OWNERSHIP" />
+                                </h3>
+                                <ol>
+                                    <li>All <strong>engineering approvals</strong> for facade/roof cladding must be completed before installation.</li>
+                                    <li><strong>Title and ownership</strong> of materials remain with Euroclad until full payment is received. If payment is not made, Euroclad reserves
+                                        the right to <strong>recover all unpaid materials</strong> from the site.</li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="VARIATION HOURLY RATES (EX GST)" />
+                                </h3>
+                                <p style="margin-top: 0"><i>(Applicable for approved additional works beyond the original scope.)</i></p>
+                                <table class="compact-table">
+                                    <tr>
+                                        <th>Role</th>
+                                        <th>Normal</th>
+                                        <th><apex:outputText value="Time & ½" /></th>
+                                        <th>Double Time</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Senior Manager</th>
+                                        <td>$150</td>
+                                        <td>$210</td>
+                                        <td>$270</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Supervisor</th>
+                                        <td>$120</td>
+                                        <td>$168</td>
+                                        <td>$216</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Operative</th>
+                                        <td>$95</td>
+                                        <td>$133</td>
+                                        <td>$171</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Labourer</th>
+                                        <td>$70</td>
+                                        <td>$98</td>
+                                        <td>$126</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Apprentice</th>
+                                        <td>$70</td>
+                                        <td>$98</td>
+                                        <td>$126</td>
+                                    </tr>
+                                </table>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                            
+                            <li>
+                                <h3 class="list-heading">
+                                    <apex:outputText value="CONTRACTUAL TERMS" />
+                                </h3>
+                                <ol>
+                                    <li><strong>Cooling-Off Period:</strong> Clients have <strong>5 business days</strong> to withdraw after signing, subject to a $100 admin fee + incurred costs.</li>
+                                    <li><strong>Dispute Resolution:</strong> Disputes will be addressed via <strong>written notice</strong>, followed by QBCC mediation before legal action.</li>
+                                    <li><strong>Limit of Liability:</strong> Euroclad is <strong>not liable for consequential losses</strong> or damages beyond contract value.</li>
+                                    <li><strong>Liquidated Damages:</strong> Euroclad is <strong>not responsible for builder-imposed penalties</strong> unless expressly agreed in writing.</li>
+                                    <li><strong>Final Payment:</strong> The last invoice must be settled <strong>before handover</strong> and issue of compliance certificates.</li>
+                                </ol>
+                                <div class="line" style="margin-top: 16px;"></div>
+                            </li>
+                        </ol>
+                    </td>
+                </tr>
+            </table>
+            
+            <div class="page-break"></div>
+            
+            <img src="{!$Resource.EuroCladPartners}" alt="Euroclad" style="width: 100%; height: auto;" />
+        </body>
+    </html>
+</apex:page>

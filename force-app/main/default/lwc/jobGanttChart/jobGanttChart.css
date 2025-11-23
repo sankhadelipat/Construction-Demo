@@ -1,0 +1,202 @@
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e2f;
+    color: #e0e0e0;
+    overflow-x: auto;
+}
+
+.month-header {
+    display: flex;
+    min-width: 800px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #dcdcdc;
+}
+
+.month-cell {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    border-right: 1px solid #444459;
+    background-color: #2a2a40;
+}
+
+.left-placeholder {
+    min-width: 200px;
+    background-color: #2a2a40;
+    border-right: 1px solid #3c3c50;
+}
+
+.project-group {
+    background-color: #1e1e2f;
+    padding: 12px 0;
+    border-bottom: 1px solid #2f2f45;
+    min-width: 800px;
+}
+
+.project-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.phase-name {
+    min-width: 200px;
+    font-size: 14px;
+    color: #e0e0e0;
+    padding-left: 20px;
+    background-color: #2a2a40;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timeline {
+    display: flex;
+    flex: 1;
+    min-width: 600px;
+}
+
+.timeline-cell {
+    flex: 1;
+    min-width: 100px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border-right: 1px solid #3c3c50;
+    background-color: #26263c;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar {
+    height: 20px;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    cursor: pointer;
+}
+
+.floating-tooltip {
+    background-color: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 9999;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    position: fixed;
+}
+
+.project-title {
+    font-weight: bold;
+    margin: 10px 0 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-arrow {
+    cursor: pointer;
+    margin-right: 8px;
+    font-size: 14px;
+    user-select: none;
+}
+
+.month-week-header {
+    display: flex;
+    min-width: 800px;
+}
+
+.month-week-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.month-row,
+.week-row {
+    display: grid;
+    grid-template-columns: repeat(40, 1fr); /* 10 months × 4 weeks */
+}
+
+.month-span {
+    grid-column: span 4;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #2a2a40;
+    color: #ffffff;
+    font-weight: bold;
+    border-right: 1px solid #444459;
+}
+
+.week-cell {
+    text-align: center;
+    padding: 6px 0;
+    font-size: 12px;
+    background-color: #3b3b56;
+    border-right: 1px solid #444459;
+    color: #ffffff;
+}
+
+.left-placeholder {
+    min-width: 200px;
+    background-color: #2a2a40;
+    border-right: 1px solid #3c3c50;
+}
+
+.custom-tooltip {
+    white-space: pre-wrap; /* 👈 preserves \n line breaks */
+}
+
+/* Responsive Enhancements */
+@media screen and (max-width: 1024px) {
+    .chart-container {
+        padding: 10px;
+    }
+
+    .month-cell,
+    .timeline-cell {
+        min-width: 80px;
+    }
+
+    .phase-name {
+        font-size: 12px;
+    }
+
+    .project-title {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .month-cell,
+    .timeline-cell {
+        min-width: 60px;
+    }
+
+    .phase-name {
+        font-size: 11px;
+        padding-left: 10px;
+    }
+
+    .project-title {
+        font-size: 13px;
+    }
+}

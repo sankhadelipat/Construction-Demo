@@ -1,0 +1,52 @@
+<template>
+    <lightning-card icon-name="utility:calculation">
+        <div class="slds-p-around_small">
+            <template if:true={data}>
+                <div class="slds-text-heading_medium slds-m-bottom_small">Job Completion Projection</div>
+
+                <div class="summary-container slds-grid slds-wrap slds-grid_align-spread slds-m-bottom_medium">
+                    <div class="summary-box slds-p-around_small slds-col slds-size_1-of-3">
+                        <strong>Estimated Hours:</strong> {data.estimatedHours}
+                    </div>
+                    <div class="summary-box slds-p-around_small slds-col slds-size_1-of-3">
+                        <strong>Remaining Hours:</strong> {data.remainingHours}
+                    </div>
+                    <div class="summary-box slds-p-around_small slds-col slds-size_1-of-3">
+                        <strong>Projected Days to Complete:</strong> {data.projectedDays}
+                    </div>
+                </div>
+
+                <template for:each={visibleBreakdown} for:item="day">
+                    <div key={day.date} class="day-card slds-box slds-box_xx-small slds-m-bottom_small">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <strong>Date:</strong> {day.d}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <strong>Workers:</strong> {day.workers}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <strong>Working Hours:</strong> {day.workedHours}
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-horizontal_x-small">
+                                <strong>Remaining Hours:</strong> {day.remainingHours}
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showToggle}>
+                    <div class="slds-text-align_center slds-m-top_small">
+                        <a href="javascript:void(0);" onclick={toggleExpanded}>
+                            {toggleText}
+                        </a>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">{error}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

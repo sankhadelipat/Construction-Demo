@@ -1,0 +1,35 @@
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: #f4f6f9;
+}
+
+/* Top row: Monthly Quotes & Quote Status */
+.top-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Middle row: Residential vs Commercial & Project Stage */
+.middle-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Bottom row: Quote KPIs */
+.bottom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Card adjustments */
+.top-left, .top-right, .middle-left, .middle-right {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 0;
+}

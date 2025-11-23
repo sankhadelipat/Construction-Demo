@@ -1,0 +1,212 @@
+.top-container{
+    display: flex;
+    //background-color: red;
+    width: 100%;
+    text-align: center;
+    margin:auto;
+}
+
+.chart-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.chart-grid {
+    display: flex;
+    align-items: center;
+}
+
+.y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 60px;
+    margin-right: 8px;
+    font-size: 0.75rem;
+    color: #4B5563;
+}
+
+.y-label {
+    text-align: right;
+}
+
+.bar-area {
+    flex: 1;
+	padding-top: 10px;
+}
+
+.bar-wrapper {
+    display: flex;
+    height: 30px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #E5E7EB;
+    margin-bottom: 6px;
+}
+
+.bar {
+    height: 100%;
+	transition: width 1s ease-in-out;
+}
+
+.quoted {
+    background-color: #60A5FA;
+}
+
+.actual-used {
+    background-color: #34D399;
+}
+
+.remaining {
+    background-color: #FBBF24;
+}
+
+.x-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    color: #6B7280;
+}
+
+.x-label {
+    flex: 1;
+    text-align: center;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    margin-right: 6px;
+}
+
+.legend-color.quoted {
+    background-color: #60A5FA;
+}
+
+.legend-color.actual-used {
+    background-color: #34D399;
+}
+
+.legend-color.remaining {
+    background-color: #FBBF24;
+}
+
+.gauge-container {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+.gauge-chart {
+    max-width: 200px;
+    max-height: 100px;
+    
+}
+.budget-table-container {
+    padding: 1rem;
+}
+
+.profit-table-container {
+    padding: 1rem;
+}
+
+.budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.profit-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.budget-table th, .budget-table td {
+    border: 1px solid #d8dde6;
+    padding: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.profit-table th, .profit-table td {
+    border: 1px solid #d8dde6;
+    padding: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.budget-table th {
+    background-color: #f3f6f9;
+    font-weight: bold;
+}
+
+.profit-table th {
+    background-color: #f3f6f9;
+    font-weight: bold;
+}
+
+.warning-box {
+  background-color: #F39C12; /* Bootstrap-like red tone */
+  color: rgb(255, 255, 255);
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  width: fit-content;
+}
+
+.warning-percentage {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.warning-text {
+  font-size: 0.7em;
+}
+
+.margin-positive {
+    color: green;
+    font-weight: bold;
+}
+
+.margin-neutral {
+    color: goldenrod;
+    font-weight: bold;
+}
+
+.margin-negative {
+    color: red;
+    font-weight: bold;
+}
+
+.within-limit {
+    color: green;
+    font-weight: bold;
+}
+.near-limit {
+    color: goldenrod;
+    font-weight: bold;
+}
+.over-limit {
+    color: red;
+    font-weight: bold;
+}
+.neutral-text {
+    color: inherit;
+}

@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="🏠 Residential Vs Commercial" icon-name="standard:product">
+        <div class="chart-wrapper">
+            <div class="chart-container">
+                <canvas class="donut-chart"></canvas>
+            </div>
+            <div class="legend-container">
+                <template for:each={legendItems} for:item="item">
+                    <div key={item.label} class="legend-item">
+                        <span class="legend-color" style={item.colorStyle}></span>
+                        <span class="legend-label">{item.label}: {item.percentage}%</span>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

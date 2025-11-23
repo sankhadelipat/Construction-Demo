@@ -1,0 +1,127 @@
+<template>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Product Mix Tracker</h1>
+            <p>Percentage breakdown of materials by quote status</p>
+
+            <!-- Date Range Filter -->
+            <div class="filter-section">
+                <div class="filter-item">
+                    <lightning-input 
+                        type="date" 
+                        label="Start Date" 
+                        value={selectedStartDate} 
+                        onchange={handleStartDateChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="filter-item">
+                    <lightning-input 
+                        type="date" 
+                        label="End Date" 
+                        value={selectedEndDate} 
+                        onchange={handleEndDateChange}>
+                    </lightning-input>
+                </div>
+            </div>
+            <!-- Current Range Display -->
+            <template if:true={displayRange}>
+                <div class="date-range-display slds-m-top_small slds-m-bottom_small">
+                    <strong>📅 Showing Results:</strong> {displayRange}
+                </div>
+            </template>
+        </div>
+
+        <!-- Chart Cards -->
+        <div class="chart-section">
+            <template for:each={chartData} for:item="chart">
+                <div key={chart.status} class="chart-card">
+                    <div class="chart-title">{chart.status} Quotes</div>
+
+                    <template if:true={chart.hasData}>
+                        <canvas lwc:dom="manual" data-category={chart.status} class="chart"></canvas>
+                    </template>
+
+                    <template if:false={chart.hasData}>
+                        <div class="no-data">No data available</div>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Global Legend -->
+        <div class="global-legend">
+            <template for:each={legendItems} for:item="item">
+                <div key={item.label} class="legend-item">
+                    <span class="legend-color" style={item.colorStyle}></span>
+                    <span class="legend-label">{item.label}</span>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={imbalanceWarning.show}>
+            <div class="imbalance-warning slds-box slds-theme_warning slds-m-bottom_medium">
+                <strong>⚠️ Material Imbalance Detected:</strong><br />
+                Colorbond accounts for {imbalanceWarning.colorbondPercent}% of recent quotes.<br />
+                🎯 Suggested action:
+                <ul class="slds-list_dotted slds-m-left_medium">
+                    <li>Quote at least {imbalanceWarning.zincTarget} more jobs with <strong>Zinc</strong></li>
+                    <li>Quote at least {imbalanceWarning.copperTarget} more jobs with <strong>Copper</strong></li>
+                </ul>
+            </div>
+        </template>
+
+        <template if:true={profitGain}>
+            <div class="slds-box slds-theme_info slds-m-bottom_medium">
+                <strong>💡 Profit Opportunity:</strong>
+                <p>If you use other materials instead of <strong>Colorbond</strong>:</p>
+                <ul class="slds-list_dotted slds-m-left_medium">
+                    <li>Switching to <strong>Zinc</strong> increases profit by <strong>{profitGain.zincGainPercent}%</strong> per job</li>
+                    <li>Switching to <strong>Copper</strong> increases profit by <strong>{profitGain.copperGainPercent}%</strong> per job</li>
+                </ul>
+            </div>
+        </template>
+
+        <!-- Summary Table -->
+        <div class="summary-table-wrapper">
+            <h2 class="table-heading">📋 Material Usage Summary</h2>
+
+            <!-- Table Status Filter -->
+            <div class="table-filter">
+                <label for="tableStatusFilter">Status:</label>
+                <select id="tableStatusFilter" onchange={handleTableStatusFilterChange}>
+                    <option value="all">All</option>
+                    <option value="Draft">Draft</option>
+                    <option value="In Review">In Review</option>
+                    <option value="Accepted">Accepted</option>
+                </select>
+            </div>
+
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Draft</th>
+                        <th>In Review</th>
+                        <th>Accepted</th>
+                        <th>Total</th>
+                        <th>% of Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={tableRows} for:item="row">
+                        <tr key={row.material}>
+                            <td>{row.material}</td>
+                            <td>{row.Draft}</td>
+                            <td>{row.In_Review}</td>
+                            <td>{row.Accepted}</td>
+                            <td>{row.total}</td>
+                            <td>{row.percentage}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

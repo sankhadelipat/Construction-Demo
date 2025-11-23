@@ -1,0 +1,50 @@
+.chart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem;
+    gap: 2rem; /* Equal gap between chart and legend */
+}
+
+.chart-container {
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.legend-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically align legend */
+    gap: 0.6rem;
+    min-width: 160px; /* Keep legends aligned in width */
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+:host {
+    --lwc-card-border-radius: 10px;
+    --lwc-card-color-background: #ffffff;
+}
+
+.lightning-card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.slds-card__header-title {
+    font-weight: 600;
+    font-size: 1rem;
+}

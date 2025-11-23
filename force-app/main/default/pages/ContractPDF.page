@@ -1,0 +1,1439 @@
+<apex:page standardController="Contract" extensions="ContractPDFController" action="{!initPublicFiles}" renderAs="pdf" applyBodyTag="false" applyHtmlTag="false" showHeader="false" sidebar="false" docType="html-5.0">
+    <html>
+        <head>
+            <style type="text/css" media="print">
+                @page {
+                    margin-top: 120px;
+                    margin-bottom: 50px;
+                    margin-left: 1cm;
+                    margin-right: 1cm;
+                    @top-left {
+                        content: element(header);
+                    }
+                    @top-right {
+                        content: element(subheader);
+                    }
+                    @bottom-right {
+                        content: element(footer);
+                    }
+                    @bottom-center {
+                        content: element(footer2);
+                    }
+                }
+                div.header {
+                    margin-top: 30px;
+                    padding: 10px;
+                    position: running(header);
+                    width: 100%;
+                }
+                div.subheader {
+                    position: running(subheader);
+                }
+                div.footer {
+                    display: block;
+                    padding: 5px;
+                    position: running(footer);
+                }
+                div.footer2 {
+                    margin-top: -90px;
+                    display: block;
+                    padding: 5px;
+                    position: running(footer2);
+                }
+                .pagenumber:before {
+                    content: counter(page);
+                }
+                .pagecount:before {
+                    content: counter(pages);
+                }
+                .page-break {
+                    page-break-before: always;
+                }
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 13px;
+                    color: black;
+                    padding-left: 10px;
+                }
+                .qbcc-body {
+                    font-family: Helvetica, sans-serif;
+                    font-size: 12px;
+                    font-weight: 100;
+                }
+                .nsw-body {
+                    font-family: 'Dialog', sans-serif;
+                    font-size: 13px;
+                }
+                .flex-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                .w-half {
+                    width: 50%;
+                }
+                th, td {
+                    vertical-align: top;
+                }
+                .price-table {
+                    margin: 20px 0;
+                    width: 100%;
+                    border-collapse: separate;
+                }
+                .price-table thead tr td, .price-table tbody tr td {
+                    border: 0.5px solid black;
+                }
+                .price-table td {
+                    padding: 4px;
+                }
+                .loose-table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                .loose-table td {
+                    padding-bottom: 10px;
+                }
+                .compact-table {
+                    border-collapse: collapse;
+                    width: 100%;
+                }
+                .label {
+                    text-align: left;
+                    width: 50%;
+                }
+                .value {
+                    text-align: left;
+                }
+                .heading-1 {
+                    font-size: 24px;
+                    text-align: center;
+                }
+                .heading {
+                    font-size: 12px;
+                    background-color: #dee5ec;
+                    padding: 5px;
+                }
+                .list-heading {
+                    display: inline-block;
+                }
+                .line {
+                    border-top: 0.5px solid #555;
+                    border-left: 0.5px solid #999;
+                    border-right: 0.5px solid #999;
+                    border-bottom: 0.5px solid #999;
+                    height: 1px;
+                    width: 100%;
+                }
+                .qbcc-line {
+                    border-top: 1px solid #999;
+                    width: 100%;
+                }
+                .thumbnail-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 20px 0;
+                }
+                .thumbnail-cell {
+                    width: 160px;
+                    vertical-align: top;
+                    text-align: center;
+                    margin: 5px 0;
+                    page-break-inside: avoid;
+                }
+                .thumbnail-img {
+                    max-width: 120px;
+                    max-height: 90px;
+                    margin-bottom: 5px;
+                }
+                .custom-bullet-list {
+                    list-style-type: disc;
+                }
+                .custom-bullet-list li {
+                    list-style-position: outside;
+                }
+                .two-column-wrapper {
+                    width: 100%;
+                }
+                .column {
+                    width: 50%;
+                    vertical-align: top;
+                }
+                .left-column {
+                    padding-right: 10px;
+                }
+                .right-column {
+                    padding-left: 10px;
+                }
+                .clause {
+                    margin-bottom: 16px;
+                    page-break-inside: avoid;
+                }
+                .clause-title {
+                    font-weight: bold;
+                    margin-bottom: 4px;
+                }
+            </style>
+        </head>
+
+        <!-- Template for Builders -->
+        <apex:outputPanel rendered="{!Contract.Customer_State__c == 'QLD'}">
+            <div class="qbcc-body">
+                <div class="header">
+                    <img src="{!$Resource.qbcc_logo}" alt="Euroclad" style="width: 240px; height: auto;" />
+                    <div class="qbcc-line" style="margin-top: 10px;"></div>
+                </div>
+                <div class="subheader" style="margin-top: 80px; padding-right: 30px; width: 100%; color: #777; font-weight: 100;">
+                    <p style="text-align: right; margin-bottom: 2px;">VERSION 3 - EFFECTIVE FROM JULY 2023</p>
+                    <div class="qbcc-line" style="margin-top: 14px;"></div>
+                </div>
+
+                <h1 style="font-size: 30px; color: #777; font-weight: 100; margin-top: 0;">CONSUMER BUILDING GUIDE</h1>
+
+                <table class="two-column-wrapper">
+                    <tr>
+                        <td class="column left-column">
+                            <div class="clause">
+                                <div class="clause-title" style="color: #a51d37;">YOUR CONTRACTOR MUST GIVE YOU THIS GUIDE BEFORE YOU SIGN A CONTRACT PRICED AT OR OVER $20,000</div>
+                                <div>
+                                    This guide has been developed by the QBCC in accordance with Schedule 1B of the <em>Queensland Building and Construction Commission
+                                    Act 1991</em> (‘the Act’) to assist home owners undertaking domestic building work with a contract price of $20,000 or more. <strong>NOTE:</strong>
+                                    Unless otherwise stated, section references in this guide (e.g. s33) refer to provisions in Schedule 1B of the Act.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">QBCC LICENCE</div>
+                                <div>
+                                    You should <strong>only deal with a QBCC-licensed contractor</strong>. If you engage an unlicensed contractor, your building work may not
+                                    be covered under the Queensland Home Warranty Scheme. <strong>Before committing, check the contractor’s licence and history via the
+                                    QBCC Online Licence Search or by calling the QBCC.</strong>
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba"><span style="#a51d37;">WARNING</span> – COST PLUS AND CONSTRUCTION MANAGEMENT CONTRACTS</div>
+                                <div>
+                                    QBCC strongly recommends home owners obtain formal legal advice before signing either of these types of contracts which
+                                    increase your legal risk, reduce your Home Warranty Scheme protection and often result in disputes and cost overruns.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">CONTRACT PRICE <span style="color: black;">(s2)</span></div>
+                                <div>
+                                    For contracts priced at $20,000 or more, the contract price, if fxed, must be shown prominently on the frst page of the
+                                    contract schedule. If the contract price is not fxed, the method for calculating it, including any allowances, must be stated
+                                    in the contract schedule. Allowances (items or services for which the price is not fxed when the contract is signed) should
+                                    be kept to a minimum as the fnal cost often exceeds the estimate in the contract. The contract must also contain a warning
+                                    about any provisions that may alter the contract price. Refer to warning, page 1 of contract schedule.
+                                </div>
+                            </div>
+                            <div>
+                                <div class="clause-title" style="color: #0090ba">COOLING-OFF PERIOD <span style="color: black;">(ss35-39)</span></div>
+                                <div>
+                                    You may withdraw from the contract within 5 business days after the day you receive copies of both the signed contract (including
+                                    any plans and specifcations) and this guide. However, there are costs for home owners in withdrawing (generally $100 plus
+                                    any out-of-pocket expenses reasonably incurred by the contractor up to the time of withdrawal). You must advise the contractor
+                                    in writing that you are withdrawing under the cooling-of provisions in section 35 of Schedule 1B of the QBCC Act.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <br/>
+                                <div class="clause-title" style="color: #0090ba">QLD HOME WARRANTY SCHEME</div>
+                                <div>
+                                    Residential construction work valued at more than $3,300 is covered by the Qld Home Warranty Scheme. The Scheme provides
+                                    protection for home owners against non-completion, defective work and subsidence for up to 6 years from completion, provided
+                                    a licensed contractor performs the work. The building contractor must collect the premium from the owner and pay it to the
+                                    QBCC within 10 business days after the date the contract was entered into or before the contracted work is started (whichever
+                                    is earlier). You should receive an email with a Notice of Cover and links to important information within 2 weeks of signing
+                                    the contract.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">DISPUTE RESOLUTION</div>
+                                <div>
+                                    If a dispute with your contractor occurs, frstly advise them in writing giving them a reasonable time to respond. If this
+                                    doesn’t resolve the problem, explore QBCC’s free Early Dispute Resolution (EDR) service and your legal options. A QBCC letter
+                                    advising the outcome of the QBCC dispute resolution process is required before you can commence a QCAT application. <strong>QBCC
+                                    recommends you obtain independent legal advice before terminating the contract. <span>WARNING</span>: Incorrect termination may have serious
+                                    legal and fnancial consequences and reduce your protection under the Qld Home Warranty Scheme.</strong>
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">EXTENSIONS OF TIME (EOTs) <span style="color: black;">(s42)</span></div>
+                                <div>
+                                    The contract must state the Date for Practical Completion for your project, or how the date is to be determined (e.g. 180
+                                    days from commencement). The Act sets out circumstances in which a contractor may seek to extend this date (e.g. if you cause
+                                    a delay, approve a variation to the contract which involves extra work, or the work is interrupted by more rain than could
+                                    reasonably have been anticipated). The contractor must give you a written EOT claim which you should carefully consider (not
+                                    unreasonably reject) and respond to promptly in writing. If you approve the claim, the Date for Practical Completion will
+                                    be extended by the period claimed. If you do not approve the claim, the extension is deemed ‘disputed’.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">LIQUIDATED DAMAGES (LDs)</div>
+                                <div>
+                                    LDs are contractual payments to compensate a home owner for extra costs/losses they are likely to incur (e.g. extra rental
+                                    costs) if the contractor fails to complete the work within the time allowed for in the contract (after allowing for legitimate
+                                    extensions of time). Carefully consider what, if any, LD amount is appropriate for your project and ensure it is recorded
+                                    in the contract.
+                                </div>
+                            </div>
+                        </td>
+                        <td class="column right-column">
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">DEPOSITS AND PROGRESS PAYMENTS <span style="color: black;">(ss33,34)</span></div>
+                                <div>
+                                    The maximum deposit allowed (before work starts on site) is:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-top: 4px;">
+                                    <li style="margin-left: -30px;"> 10% where the total contract price is less than $20,000</li>
+                                    <li style="margin-left: -30px;">5% where the price is $20,000 or more</li>
+                                    <li style="margin-left: -30px;">20% for a contract of any price where the value of the work to be performed off-site is more than 50% of the contract price.</li>
+                                </ol>
+                                <div>
+                                    After the deposit is paid, owners and contractors are free to choose the number and timing of progress payments (if any)
+                                    for their project, provided the amount claimed is directly related to work progress on site and proportionate to (or less
+                                    than) the value of the work that relates to the claim (e.g. You should not pay 50% until at least half of the work is completed
+                                    on site).
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">COMMENCEMENT NOTICE <span style="color: black;"> (s16)</span></div>
+                                <div>
+                                    For contracts priced at $20,000 or more, the contractor must give the owner a signed Commencement Notice within 10 business
+                                    days of work commencing on site. The Notice must state the date work started on site and the Date for Practical Completion.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">BUILDING APPROVALS AND INSPECTIONS <div style="color: black;">(ss124A, 143A, 143B of the Building Act 1975)</div></div>
+                                <div>
+                                    Building approvals and inspections are the responsibility of a building certifer who may be engaged by you or, more commonly,
+                                    your builder. Mandatory building inspections may be required at certain stages of construction. If your contractor has engaged
+                                    a building certifer for certain certifcation functions, you can ask the certifer (via a notice given to your contractor)
+                                    to perform additional certifying functions which will be at your expense and must be carried out by the certifer within agreed
+                                    timeframes.
+                                </div>
+                                <br/>
+                                <div>
+                                    The contractor must give you copies of any certifcates of inspection as soon as practicable after they receive them from
+                                    the certifer. You can also ask the certifer, by written notice, for copies of any inspection documentation and the certifer
+                                    must provide the documents within 5 business days. You can check a certifer’s licence via QBCC’s OnLine Licence Search.
+                                </div>
+                                <br/>
+                                <div>
+                                    For more information on additional inspections, go to <span style="color: #0090ba;">www.business.qld.gov.au</span> search ‘Form 18 Notice to owner’ and read
+                                    the Appendix to this form.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">VARIATIONS <span style="color: black;">(ss40,41)</span></div>
+                                <div>
+                                    Any change to the materials used or work to be performed under the contract is known as a ‘variation’. Variations are frequently
+                                    the cause of cost overruns and building disputes. <strong>All variations must be agreed in writing by the home owner before the variation
+                                    work commences</strong> and any price increase due to the variation can not be required to be paid until the variation work is started.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <br/>
+                                <div class="clause-title" style="color: #0090ba">DISPUTE PREVENTION</div>
+                                <div>
+                                    To reduce the risk of a dispute, carefully check and be sure you understand the contract, including any plans and specifcations,
+                                    before signing. Discuss any questions with your contractor and seek independent legal advice if you still have concerns.
+                                    Once construction starts, maintain regular communication and, where possible, site inspections with your contractor and pay
+                                    promptly when required under the contract.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">PRACTICAL COMPLETION (PC) AND HANDOVER <div style="color: black;">(See definitions of ‘PC’ <apex:outputText value="&"/> ‘defects documents’ - s1)</div></div>
+                                <div>
+                                    You are not required to pay the fnal contract payment until all of the contracted work has been completed in accordance
+                                    with the contract including any plans and specifcations, all legal requirements, and either without any defects or omissions,
+                                    or with only minor defects or minor omissions that will not unreasonably afect occupation. If you believe there are any minor
+                                    defects or minor omissions, the contractor must give you a ‘defects document’ (listing agreed and non-agreed matters). This
+                                    document should be compiled by you and the contractor during a handover inspection. Check your contract to see if it imposes
+                                    any extra requirements on the contractor for practical completion.
+                                </div>
+                                <br/>
+                                <div>
+                                    <span style="color: #a51d37;">WARNING: Strict timeframes apply for notifying QBCC about defects.</span> <strong>For more information please refer to the Regulatory Guide
+                                    on the following QBCC website address</strong> <span style="color: #0090ba;">qbcc.build/rectify-building-work</span>
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">IMPLIED WARRANTIES <span style="color: black;">(ss19-29)</span></div>
+                                <div>
+                                    Schedule IB of the Act sets out statutory warranties which are deemed to be part of all regulated domestic building contracts,
+                                    even if not stated in the contract. The warranty period is 6 years from completion, termination or cessation of the work
+                                    for breaches resulting in structural defects; 1 year for all other breaches. Legal proceedings for any breach must be started
+                                    within the warranty period or a further 6 months if the breach becomes apparent within the last 6 months of the warranty
+                                    period.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="color: #0090ba">FOR FURTHER INFORMATION</div>
+                                <div>
+                                    <ol class="custom-bullet-list" style="margin-top: 4px;">
+                                        <li style="margin-left: -30px;">Read the booklet, <em>‘Domestic Building Contracts – General Information for owners and contractors’</em> on the QBCC website.</li>
+                                        <li style="margin-left: -30px;">Refer to the relevant legislation: Schedule 1B of the QBCC Act and ss124A, 143A and 143B of the <em>Building Act 1975.</em></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="page-break"></div>
+            </div>
+        </apex:outputPanel>
+        
+        <!-- Template for Homeowners -->
+        <apex:outputPanel rendered="{!Contract.Customer_State__c == 'NSW'}">
+            <div class="nsw-body">
+                <div class="header">
+                    <p style="white-space: nowrap; margin-left: 10px;"><strong>NSW Fair Trading - Fact Sheet</strong></p>
+                </div>
+                <div class="subheader" style="margin-top: 30px; font-weight: 700; font-size: 14px; white-space: nowrap;">
+                    <p style="text-align: right; margin-right: 60px;">July 2020</p>
+                </div>
+                <div class="footer2">
+                    <img src="{!$Resource.nsw_footer}" alt="NSW" style="width: 100%; height: auto;" />
+                </div>
+            
+                <h1 style="font-size: 40px; margin: 0;">Consumer Building Guide</h1>
+                <p style="font-size: 24px; margin-top: 8px;">Mandatory information for consumers</p>
+            
+                <table class="two-column-wrapper">
+                    <tr>
+                        <td class="column left-column">
+                            <div class="clause">
+                                <div>
+                                    <strong>Builders and tradespeople must give you a copy of this guide</strong> before entering into a contract for residential building work
+                                    that costs more than $5,000. Read this guide to help protect your rights, carry out your responsibilities and support your
+                                    building project.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">Protecting consumers under home building laws</div>
+                                <div>
+                                    NSW Fair Trading is the NSW Government agency regulating residential building work (including building or trade work on single
+                                    dwellings, villas, houses and home units) under the
+                                    <em>Home Building Act 1989.</em>
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">What to consider before work starts</div>
+                                <p style="font-size: 15px;"><strong>Licensing</strong></p>
+                                <div>
+                                    Licensing requirements include:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>tradespeople and builders carrying out residential building work valued at more than $5,000 must be licensed by NSW Fair
+                                    Trading (check a licence on the Fair Trading website or by calling13 32 20)</li>
+                                    <li>regardless of the work's cost, a licence is always required for specialist work (like plumbing, air conditioning and refrigeration,
+                                    electrical work and gasfitting)</li>
+                                    <li>if the work requires more than one tradesperson, you need a builder to manage the building project and <br/>co-ordinate the tradespeople, such as plumbers, painters and carpenters.</li>
+                                </ol>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">Home Building Compensation Scheme</div>
+                                <div>
+                                    The State Insurance Regulatory Authority (SIRA) regulates home building compensation (HBC) cover in NSW. HBC cover is required
+                                    where work is worth more than $20,000 (including labour and materials). The builder or tradesperson must give you evidence
+                                    of HBC cover before they start work on your project or you pay them any money, including a deposit. For more information
+                                    or to check the validity of your cover, visit sira.nsw.gov.au or call 13 10 50.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div>
+                                    also give you prescribed information about certifiers, published by Fair Trading, before entering into a contract.
+                                </div>
+                                <br/>
+                                <div>
+                                    It is an offence for a contractor to unduly influence your choice of a certifier or object to your choice. Examples of undue
+                                    influence include:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-top: 4px;">
+                                    <li>making it a requirement of the contract that a specified certifier or class of certifier is or isn’t appointed</li>
+                                    <li>offering to change the contract price if a specified certifier or class of certifier is or isn’t appointed</li>
+                                    <li>refusing to carry out work under the contract if a specified certifier or class of certifier is or isn’t appointed.</li>
+                                </ol>
+                                <div>
+                                    Residential building contracts regarding work <strong>worth more than $20,000</strong> requires a full home building contract. As well as
+                                    all of the requirements of the 'small jobs' contract, it must include other comprehensive information such as the details
+                                    of the statutory warranties the builder must provide, the cost of any applicable HBC cover and the contract price or warning
+                                    that the contract price is not known. The contract must also include a checklist prescribed by Fair Trading. Find a <strong>complete
+                                    list of contract requirements</strong> on our website.
+                                </div>
+                                <br/>
+                                <div>
+                                    All contracts over $20,000 in value must have a progress payment schedule. Progress payments must match the work carried
+                                    out and, for cost plus contracts, be supported by receipts or other verifying documents.
+                                </div>
+                                <br/>
+                                <div>
+                                    Any change you need to make to a contract is a <strong>'variation'</strong>. Variations must be in writing and be signed by both parties
+                                    to the contract. Almost all will impact the contract price
+                                </div>
+                                <br/>
+                                <div>
+                                    The <strong>maximum deposit</strong> you can be asked to pay before work starts is 10%.
+                                </div>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">Common traps and tricks</div>
+                                <div>
+                                     Beware of:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>an extremely low quote compared with others. This may indicate the job's quality is being compromised, or that the builder
+                                    may not fully understand what is required</li>
+                                    <li>`sales pitches´ putting pressure on you to sign a contract quickly to avoid a price increase</li>
+                                    <li>a builder who recommends you get an owner-builder permit while they organise all the building work. The builder may be trying
+                                    to avoid responsibility and may</li>
+                                </ol>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">More information</div>
+                                <div>
+                                    Visit the Fair Trading website to:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>learn more on your rights and responsibilities and the statutory warranties</li>
+                                </ol>
+                            </div>
+                        </td>
+                        <td class="column right-column">
+                            <div class="clause">
+                                <div class="clause-title" style="font-size: 17px;">Approvals</div>
+                                <div>
+                                     To help your building project go smoothly:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>check with your local council or an accredited private certifier on approvals your building work needs</li>
+                                    <li>engage a building certifier. This is your responsibility, not the builder´s.</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <div class="clause-title" style="font-size: 17px;">Contracts and payments</div>
+                                <div>
+                                    <strong>All contracts must be in writing</strong>. The two main contract types are:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li><strong>fixed price or lump sum</strong> - where the builder or tradesperson agrees upfront to a fixed amount for the whole job. Unforeseen
+                                    changes during construction may affect the final cost</li>
+                                    <li><strong>cost plus contract</strong> - there is no guaranteed final cost for the job (often this contract is used where the project's nature
+                                    prevents the final cost from being calculated). The consumer repays the builder for verified direct and indirect costs and
+                                    fees at regular intervals. It is good practice for the builder to give a non-binding estimate before starting, and track
+                                    costs with you against the project's budgeted estimate.</li>
+                                </ol>
+                                <div>
+                                    Residential building work <strong>worth less than $20,000</strong> must be done under a 'small jobs' contract. The written contract must
+                                    be dated and signed by, or on behalf of, each party. It may specify that work be paid for at regular intervals. It must contain:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>the parties' names, including the name of the holder of the contractor licence as shown on the contractor licence</li>
+                                    <li>the number of the contractor licence</li>
+                                    <li>a description of the work</li>
+                                    <li>any plans or specifications for the work, and</li>
+                                    <li>the contract price, if known.</li>
+                                </ol>
+                                <div>
+                                    Residential building contracts and contracts for specialist work valued at more than $5,000, which require a certifier,
+                                    must (unless you are a developer) include terms about your freedom to choose your own certifier. The contractor must
+                                </div>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div>
+                                <p style="margin-left: 20px;">not have the right kind of licence or HBC cover.</p>
+                            </div>
+                            <div>
+                                <div class="clause-title" style="font-size: 17px;">When things go wrong</div>
+                                <p style="font-size: 15px;"><strong>Statutory warranties</strong></p>
+                                <div>
+                                    Builders and tradespeople must guarantee that their work is fit-for-purpose, performed diligently and delivered in a reasonable
+                                    timeframe, in line with the contract. Unless otherwise specified, materials should be new and appropriately used. These warranties
+                                    are time-limited: legal proceedings to enforce them must be commenced within 6 years for major defects and 2 years for all
+                                    other defects. There is another 6 months for both warranty periods if the defect only became apparent after 18 months or
+                                    5 and a half years. Find out more about these warranties on the Fair Trading website.
+                                </div>
+                                <br/>
+                            </div>
+                            <div>
+                                <div class="clause-title" style="font-size: 17px;">Resolving a dispute with your builder or tradesperson</div>
+                                <div>
+                                    These steps can help you resolve a dispute:
+                                </div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li><strong>you must notify your builder or tradesperson</strong> and discuss concerns as soon as you become aware of a problem. Follow up with
+                                    an email or letter</li>
+                                    <li><strong>understand acceptable work standards</strong> by downloading the Guide to Standards and Tolerances from our website</li>
+                                    <li>contact Fair Trading for <strong>free dispute resolution</strong> if you and your builder or tradesperson are unable to resolve the dispute</li>
+                                    <li>lodge a claim with the <strong>NSW Civil and Administrative Tribunal (NCAT)</strong> if you remain unsatisfied with the dispute resolutionoutcome</li>
+                                    <li>protect your rights under the <strong>HBC Scheme</strong>: contact your insurer or provider as soon as you become aware of defective or incomplete
+                                    work.</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <div class="clause-title">Home building compensation disputes</div>
+                                <div>
+                                     For help resolving disputes with a HBC insurer or provider, visit the SIRA website sira.nsw.gov.au or call 13 10 50.
+                                </div>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </div>
+                            <div>
+                                <ol class="custom-bullet-list" style="margin-left: 10px;">
+                                    <li>do an online licence check to verify a builder or tradesperson´s licence details</li>
+                                    <li>find out about dispute resolution</li>
+                                    <li>download free home building contracts</li>
+                                    <li>subscribe to enews.</li>
+                                </ol>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            
+                <div class="qbcc-line" style="margin-top: 70px;"></div>
+                <table style="width: 100%; margin-top: 5px; font-size: 9px;">
+                    <tr>
+                        <td style="padding-right: 20px;">
+                            www.fairtrading.nsw.gov.au Fair Trading enquiries 13 32 20 TTY 1300 723 404 Language assistance 13 14 50
+                        </td>
+                        <td style="padding-left: 20px; padding-right: 20px;">
+                            This fact sheet must not be relied on as legal advice. For more information about this topic, refer to the appropriate legislation.
+                        </td>
+                        <td style="padding-left: 20px;">
+                            © State of New South Wales through NSW Fair Trading We encourage the reuse of this information under the Creative Commons
+                            Attribution 4.0 licence. See NSW Fair Trading's copyright policy at www.fairtrading.nsw.gov.au or email publications@finance.nsw.gov.au
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="page-break"></div>
+            </div>
+        </apex:outputPanel>
+
+        <body>
+            <div class="header">
+                <img src="{!$Resource.EuroCladLogo}" alt="Euroclad" style="width: 240px; height: auto;" />
+            </div>
+            <div class="subheader"></div>
+            <div class="subheader2"></div>
+            <div class="footer2"></div>
+            
+            <div class="footer">
+                <p align="right">
+                    Page
+                    <span class="pagenumber" /> of
+                    <span class="pagecount" />
+                </p>
+            </div>
+            
+            <h1 class="heading-1">EUROCLAD WORKS CONTRACT</h1>
+
+            <table class="compact-table">
+                <tr>
+                    <td>
+                        <strong>This contract is made between:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Contractor:</strong> Zinc Roofing Company Pty Ltd as trustee for NYSE Trust T/A Euroclad
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>ABN:</strong> 45 297 371 349
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Contractor Address:</strong> 5/610 Pine Ridge Road, Coombabah QLD 4216
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Contractor Licence Number:</strong> {!Contract.ContractNumber}
+                    </td>
+                </tr>
+                <br/>
+                <tr>
+                    <td>
+                        <strong>and:</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Purchaser Name:</strong> {!customer.Name}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Purchaser Business Name:</strong> {!Contract.Account.Name}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Site Address:</strong> {!Contract.Account.BillingState}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Phone:</strong> {!customer.Phone}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <strong>Email:</strong> {!customer.Email}
+                    </td>
+                </tr>
+            </table>
+            <div class="line" style="margin: 16px 0;"></div>
+            
+            <h3>SCHEDULE 1 – CONTRACT DETAILS</h3>
+            <table class="loose-table">
+                <tr>
+                    <td class="label">Customer Type</td>
+                    <td>{!Contract.Customer_Type__c}</td>
+                </tr>
+                <tr>
+                    <td class="label">State</td>
+                    <td>{!Contract.Customer_State__c}</td>
+                </tr>
+                <tr>
+                    <td class="label">Offsite Work > 50%</td>
+                    <td>{!IF(Contract.Offsite_Work_Exceeds_50__c, 'Yes', 'No')}</td>
+                </tr>
+                <tr>
+                    <td class="label">Date of Contract</td>
+                    <td>
+                        <apex:outputText value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!Contract.StartDate}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Contract Sum (ex GST)</td>
+                    <td class="value">
+                        $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Quote.Final_Quoted_Price__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Deposit %</td>
+                    <td>{!Contract.Deposit__c}</td>
+                </tr>
+                <tr>
+                    <td class="label">Deposit Amount</td>
+                    <td class="value">
+                        $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Contract.Inital_Deposit_Amount__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label">Progress Payment 2 – Start of Work</td>
+                    <td class="value">
+                        20% = $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Contract.Progress_Payment_2__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Progress Payment 3 – 50% Completion</td>
+                    <td class="value">
+                        40% = $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Contract.Progress_Payment_3__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Progress Payment 4 – 80% Completion</td>
+                    <td class="value">
+                        25% = $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Contract.Progress_Payment_4__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Progress Payment 5 – Practical Completion</td>
+                    <td class="value">
+                        10% = $<apex:outputText value="{0, number, #,##0.00}">
+                        <apex:param value="{!Contract.Progress_Payment_5__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Date for Commencement</td>
+                    <td>
+                        <apex:outputText value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!Contract.StartDate}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Expected Practical Completion</td>
+                    <td>
+                        <apex:outputText value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!Contract.EndDate}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Defects Liability Period</td>
+                    <td>
+                        <apex:outputPanel rendered="{!Contract.Defects_Liability_Period__c != null}">
+                            {!Contract.Defects_Liability_Period__c} (default 13 weeks)
+                        </apex:outputPanel>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label">Delay Clause Triggered</td>
+                    <td>{!IF(Contract.Delay_Clause_Trigger_Over_90_Days__c, 'Yes', 'No')}</td>
+                </tr>
+                <tr>
+                    <td class="label">Liquidated Damages</td>
+                    <td>
+                        <apex:outputPanel rendered="{!Contract.Liquidated_Damages_Per_Day__c != null}">
+                            ${!Contract.Liquidated_Damages_Per_Day__c} per day (if applicable)
+                        </apex:outputPanel>
+                    </td>
+                </tr>
+            </table>
+            <div class="line" style="margin: 16px 0;"></div>
+            
+            <div class="page-break"></div>
+            
+            <h3>SCHEDULE 2 – PRIME COST AND PROVISIONAL SUM ITEMS</h3>
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <td>Item Type</td>
+                        <td>Description</td>
+                        <td>Allowance (ex GST)</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Prime Cost</td>
+                        <td></td>
+                        <td>$</td>
+                    </tr>
+                    <tr>
+                        <td>Provisional Sum</td>
+                        <td></td>
+                        <td>$</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                <em>Note: This Schedule is to be completed before execution of the contract or varied in writing thereafter in accordance
+                    with Clause 1.15.</em>
+            </p>
+            <div class="line" style="margin: 16px 0;"></div>
+            
+            <h3>ANNEXURE A – SCOPE OF WORKS</h3>
+            <apex:outputPanel rendered="{!NOT(ISNULL(Contract.AccountId))}">
+                <apex:outputPanel rendered="{!accountFiles.size > 0}">
+                    <table class="thumbnail-table">
+                        <tr>
+                            <apex:variable var="columnCount" value="{!0}" />
+                            <apex:repeat value="{!accountFiles}" var="file">
+                                <td class="thumbnail-cell">
+                                    <apex:outputLink value="{!file.viewUrl}" target="_blank">
+                                        <img src="{!file.thumbnailUrl}" class="thumbnail-img" alt="{!file.name}" title="Click to view full size" />
+                                    </apex:outputLink>
+                                    <div>{!file.name}</div>
+                                    <div style="font-size: 10px;">{!file.size} KB</div>
+                                    <div style="font-size: 10px;">
+                                        <apex:outputPanel rendered="{!file.isImage}">
+                                            <apex:outputLink value="{!file.viewUrl}" target="_blank">Preview</apex:outputLink> | {!' '}
+                                        </apex:outputPanel>
+                                        <apex:outputLink value="{!file.downloadUrl}" target="_blank">Download</apex:outputLink>
+                                    </div>
+                                </td>
+                                <apex:variable var="columnCount" value="{!columnCount + 1}" />
+                                <apex:outputPanel rendered="{!MOD(columnCount, 4) == 0}">
+                                    <tr></tr>
+                                </apex:outputPanel>
+                            </apex:repeat>
+                        </tr>
+                    </table>
+                </apex:outputPanel>
+            
+                <apex:outputPanel rendered="{!accountFiles.size == 0}">
+                    <p>No files or attachments found for this contract.</p>
+                </apex:outputPanel>
+            </apex:outputPanel>
+            <div class="line" style="margin: 16px 0;"></div>
+            
+            <h3>CLAUSES 1.1 TO 1.31 – GENERAL CONDITIONS OF CONTRACT</h3>
+            <table class="two-column-wrapper">
+                <tr>
+                    <td class="column left-column">
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.1 – Performance and Payment</div>
+                            <div>
+                                The Contractor will carry out and complete the work described in Annexure A (the Works) by the Date for Practical Completion
+                                with due care and skill in accordance with the plans and specifications (Contract Documents). The Purchaser must pay the
+                                Contractor: (a) for work for which the Purchaser accepted a lump sum, the lump sum; and (b) for work for which the Purchaser
+                                accepted rates, the sum of the products ascertained by multiplying the measured quantity of each section or item of work
+                                actually carried out under the Contract by the rate accepted by the Purchaser for the section or item, adjusted by any additions
+                                or deductions made pursuant to the Contract.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.3 – Changes in Statutory Requirements</div>
+                            <div>
+                                In performance of the Works, the Contractor will comply with all relevant Statutory Requirements. However, if a Statutory
+                                Requirement necessitates a change: (a) to the Works or method of performing the Works; (b) being the provision of services
+                                by a municipal, public or other statutory authority in connection with the Works; or (c) in a fee or charge or payment of
+                                a new fee or charge; and comes into effect after the date of execution of the Contract causing the Contractor to incur more
+                                cost than otherwise would have been incurred, the reasonable additional costs claimed by the Contractor will be added to
+                                the Contract Sum.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.5 – Prime Cost Items and Provisional Sum Items</div>
+                            <div>
+                                A prime cost allowance is the cost payable from the Purchaser to the Contractor of an item of material or equipment and
+                                does not include any installation. A prime cost item may not be able to be accurately priced and/or has not yet been selected
+                                and/or cannot be or has not been costed at the date of the Contract. A provisional sum allowance is the cost payable from
+                                the Purchaser to the Contractor of work/labour including the supply of any items/materials necessary. A provisional sum item
+                                and work may not be able to be accurately priced and/or cannot be or has not been costed at the time of the Contract. Details
+                                of any prime cost items and allowances or provisional sum Items and work are set out in the table of allowances at Schedule
+                                2. The sums listed at Schedule 2 are allowances. They are not lump sum amounts. Where prime cost or provisional sum items
+                                are included in the Contract Sum and the Works, the Purchaser must issue written directions to the Contractor regarding the
+                                selection and supply of the Work and or goods represented by such sums in sufficient time to ensure that no delay is occasioned
+                                in the progress of the Works or with 5 days of the Contractor’s written request to do so. If the amount expended in respect
+                                of each prime cost allowance or provisional sum allowance differs from the amount allowed in Schedule 2, the difference,
+                                together with a percentage of 15% on the difference is to be added or deducted from the Contract Sum and the appropriate
+                                staged claim amount as set out in item 6 of Schedule 1. The Contractor warrants any provisional sum item or prime cost item
+                                has been calculated with reasonable care and skill, having regard to all the information reasonably available when the Contract
+                                is entered into. This Contract may be signed electronically via Jotform Sign or any other approved digital platform. The
+                                parties agree that electronic execution shall constitute binding agreement and full enforceability under the Electronic Transactions
+                                Act in both Queensland and New South Wales.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.9 – Purchaser’s Insurance and Risk</div>
+                            <div>
+                                Despite the Contractor’s insurances as outlined in clause 1.8(a) – (c) (inclusive), should any portion of the Works be utilised
+                                or occupied by the Purchaser, the Purchaser’s consultants, agents, employees or other contractors of the Purchaser during
+                                the progress of the works, the Contractor will not be liable for any injury to or the death of any person or loss or damage
+                                to property which may be occasioned by reason of the utilisation or occupation of the portion of the Works by the person
+                                or persons. Any existing structures together with all the contents thereof on the site of the Works are at the sole risk
+                                of the Purchaser who must maintain insurance against the risk of insurable loss or damage thereto. The Works will be at the
+                                risk of the Purchaser in all respects once Practical Completion is reached, and the Purchaser will be solely responsible
+                                for insurance coverage of the Works from this time onwards.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.11 – Commencement</div>
+                            <div>
+                                The Contractor must commence the Works by the later of: (a) the date set out in item 7 of Schedule 1; (b) 10 Business Days
+                                after the Purchaser pays the Deposit; or (c) 10 Business Days after the Purchaser has provided the Contractor evidence,
+                                satisfactory to the Contractor, of capacity to pay the Contract Sum. In accordance with s 16 of the Act, the Contractor
+                                must within 10 Business Days of starting work on the Site, give the Purchaser a written commencement notice, signed by
+                                the Contractor, stating: (d) the date the Works started on the Site; and (e) the Date for Practical Completion.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.13 – Time and Progress</div>
+                            <div>
+                                The Contractor will perform the Works with due diligence and without delay. If the Contractor is delayed in reaching Practical
+                                Completion by any of the following causes it will be entitled to an extension of time: (a) not reasonably foreseeable
+                                and beyond the reasonable control of the Contractor; or (b) caused by the Purchaser (including but not limited to failure
+                                to give written notice agreeing to a variation); or (c) variations. The Contractor may claim an extension of time, in
+                                writing, within 10 Business Days of becoming aware of the cause and extent of the delay or when it reasonably ought to
+                                have become aware of the cause and extent of the delay. Within 3 Business Days of receipt of the Contractor’s claim for
+                                an extension of time, the Purchaser must assess the claim and if satisfied approve the Contractor’s claim in writing.
+                                Notwithstanding that the Contractor is not entitled to or has not claimed an extension of time, the Purchaser may at
+                                any time extend time. The Contractor must give the Purchaser a signed copy of the claim for an extension of time within
+                                5 Business Days of the Purchaser approving the claim. For every day the subject of an extension of time for which the
+                                Contractor gives the Purchaser a written claim for delay costs, the Contractor’s delay costs attributable to the extension
+                                of time will be due and payable by the Purchaser to the Contractor.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.14 – Practical Completion</div>
+                            <div>
+                                The Contractor will give the Purchaser written notice of the date upon which the Contractor anticipates that Practical Completion
+                                will be reached. Within 3 Business Days after receiving the Contractor’s notice, the Purchaser must issue a Certificate
+                                of Practical Completion or provide written reasons for not doing so.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.16 – Quality</div>
+                            <div>
+                                The Contractor will use suitable new materials and proper tradesmanlike workmanship. If any materials are: (a) supplied;
+                                (b) specified by the Purchaser; or (c) required pursuant to the Contract Documents (if any) and supplied to the Contractor
+                                by the Purchaser, then the Contractor is entitled to rely on the Purchaser’s warranty that the same are fit for the
+                                purpose for which the Contractor is directed or required to use such materials. The Contractor is entitled to rely
+                                on materials required to carry out the Works being readily available. If any material specified to be used in the
+                                Works cannot be obtained or can only be obtained with an unreasonable period of delay, the Contractor may (in its
+                                absolute discretion) substitute materials to be used. Any price difference will be a deemed variation pursuant to
+                                Clause 1.15.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.18 – Payment</div>
+                            <div>
+                                The Contract Sum is to be paid to the Contractor in accordance with item 6 of Schedule 1. Except for a Deposit payment (if
+                                applicable) or any staged payments, the Contractor may claim payment progressively on the last day of each month.
+                                Within 10 Business Days of the Contractor’s payment claim the Purchaser must provide the Contractor a payment schedule
+                                outlining the amount the Purchaser proposes to pay the Contractor. If the amount scheduled for payment is less than
+                                the Contractor’s claim, the Purchaser must state the reasons for withholding. The Purchaser must within 7 Business
+                                Days of the Contractor’s claim for payment pay the Contractor the amount scheduled for payment. Upon receipt of payment
+                                the Contractor will issue a tax invoice to the Purchaser. If the Purchaser fails to pay any part of any payment by
+                                the due date, the Contractor is entitled to: (a) interest, on the overdue amount, at a rate of 15% p.a; and (b) be
+                                paid as a debt due by the Purchaser, its actual costs and expenses of recovering amounts owing including debt collection
+                                costs, legal costs and related fees and expenses. The Purchaser acknowledges that the Purchaser has no right to set
+                                off under the Contract (or otherwise) or to deduct any amount from payment due to the Contractor under the Contract,
+                                or to hold any retention for defects or omissions.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.22 – Purchaser’s Default</div>
+                            <div>
+                                If the Purchaser commits a substantial breach of the Contract, the Contractor may, give the Purchaser a written notice to
+                                show cause. Substantial breaches include but are not limited to: (a) failing to make a payment due and payable pursuant
+                                to the Contract; or (b) the Purchaser being subject to an Insolvency Event or bankruptcy. A notice given under this
+                                clause must state: (c) that it is a notice under clause 1.22 of these Contract conditions; (d) the alleged substantial
+                                breach; (e) that the Purchaser is required to show cause in writing why the Contractor should not exercise a right
+                                to suspend the Works; (f) the date and time by which the Purchaser must show cause (which shall not be less than
+                                5 clear days after the notice is received by the Purchaser); and (g) the place at which cause must be shown. If the
+                                Purchaser fails to show reasonable cause by the stated date and time, the Contractor may, by written notice to the
+                                Purchaser, suspend the whole or any part of Works. The Contractor must remove the suspension if the Purchaser remedies
+                                the breach. The Contractor may, by written notice to the Purchaser, terminate the Contract if, within 10 days of
+                                the date of suspension under this clause the Purchaser fails: (h) to remedy the breach; or (i) if the breach is not
+                                capable of remedy, to make other arrangements to the reasonable satisfaction of the Contractor. Damages suffered
+                                by the Contractor by reason of the suspension will be a debt due and payable to the Contractor. If the Contract is
+                                terminated pursuant to this clause 1.22, the Contractor’s remedies, rights and liabilities are the same as they would
+                                have been under the law governing the Contract had the Purchaser repudiated the Contract and the Contractor elected
+                                to treat the Contract as at an end and recover damages.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.25 – Statutory Warranties</div>
+                            <div>
+                                Statutory warranties: (a) mentioned in division 2 of part 3 of Schedule 1B of the Act form part of this Contract; (b) mentioned
+                                in a section of division 3 of part 3 of Schedule 1B of the Act form part of this Contract if this Contract is of the
+                                type to which the section applies.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.27 – Quality of Construction</div>
+                            <div>
+                                All work done under this Contract will comply with: (a) the Building Code of Australia, and (b) all other relevant codes,
+                                standards and specifications that the work is required to comply with under any law, and (c) the conditions of any relevant
+                                development consent. If the Purchaser supplies any Contract Documents to the Contractor, the Purchaser: (d) warrants
+                                that the Contract Documents are accurate and suitable for the purpose for which they are to be used; (e) acknowledges
+                                that it is reasonable for the Contractor to rely on the Contract Documents; (f) indemnifies the Contactor against any
+                                loss or damage by reason of a breach of copyright.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.28 – Limitation of Contractor’s Liability</div>
+                            <div>
+                                The total liability of the Contractor arising in connection with the subject matter of the Contract, including a claim: (a)
+                                under the Contract; (b) in tort; (c) under statute; or (d) for rectification or frustration or like claim available
+                                under the law governing the Contract, is limited to 15% of the Contract Sum paid to the Contractor. This limitation
+                                will continue to apply notwithstanding fundamental breach, breach of a fundamental term, rescission, repudiation
+                                or termination for any reason or frustration, whether unintentional or by operation of law. The Contractor is not
+                                liable to the Purchaser for Consequential Loss arising out of or in connection with the Contract (whether for breach
+                                of contract, under an indemnity, for tort including negligence, for vicarious liability or strict liability, for
+                                breach of statutory duty or any other legal, equitable or statutory basis). This limitation of liability does not
+                                apply to: (e) any warranty mentioned in clause 1.25 which forms part of this Contract in accordance with s 18B of
+                                the Act; and (f) any guarantee, or other Statutory Requirement provided under Australian Consumer Law.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.30 – Definitions and Interpretation</div>
+                            <div>
+                                The contra proferentem rule does not apply and no part of this Contract may be interpreted against the interests of the party
+                                responsible for the drafting or inclusion of that provision or part in the Contract.
+                            </div>
+                            <ol class="custom-bullet-list">
+                                <li>
+                                    <strong>Approval</strong> means any licence, permit, consent, approval, determination, certificate or other requirement
+                                    of any authority, body or other organisation having any jurisdiction in connection with the Works or the Site.</li>
+                                <li>
+                                    <strong>Business Day</strong> means any day other than:
+                                    <p style="margin: 0;">(a) a Saturday, Sunday or public holiday;</p>
+                                    <p style="margin: 0;">or</p>
+                                    <p style="margin: 0;">(b) 27, 28, 29, 30 or 31 December.</p>
+                                </li>
+                                <li>
+                                    <strong>Certificate of Practical Completion</strong> has the meaning in clause 1.13 and must state the date on which
+                                    Practical Completion was reached.</li>
+                                <li>
+                                    <strong>Consequential Loss</strong> means loss of profit, revenue, income, rent, contracts, production, opportunity,
+                                    goodwill or similar.</li>
+                                <li>
+                                    <strong>Consumer Building Guide</strong> means:
+                                    <p style="margin: 0;">(a) in
+                                        <strong>QLD</strong>: the Consumer Building Guide issued by the QBCC;</p>
+                                    <p style="margin: 0;">(b) in
+                                        <strong>NSW</strong>: the Consumer Building Guide issued by NSW Fair Trading.</p>
+                                </li>
+                                <li>
+                                    <strong>Contract</strong> means this agreement between the Contractor and the Purchaser.</li>
+                                <li>
+                                    <strong>Contract Sum</strong> means the amount stated in item 5 of Schedule 1, subject to allowable adjustments.</li>
+                                <li>
+                                    <strong>Contractor</strong> means the entity stated in item 2 of Schedule 1.</li>
+                                <li>
+                                    <strong>Date for Practical Completion</strong> means the date stated in item 7 of Schedule 1.</li>
+                                <li>
+                                    <strong>Defects Liability Period</strong> means the period stated in item 9 of Schedule 1.</li>
+                                <li>
+                                    <strong>Deposit</strong> means the payment stated in item 9 of Schedule 1.</li>
+                                <li>
+                                    <strong>Excepted Risks</strong> include:
+                                    <p style="margin: 0;">(a) acts or omissions of the Purchaser or their consultants/agents;</p>
+                                    <p style="margin: 0;">(b) use or occupation of the Works by the Purchaser or their agents;</p>
+                                    <p style="margin: 0;">(c) defects in documents provided by the Purchaser.</p>
+                                </li>
+                                <li>
+                                    <strong>Insolvency Event</strong> means an admission of insolvency, bankruptcy, liquidation, or appointment of a controller,
+                                    receiver, or administrator.
+                                </li>
+                                <li>
+                                    <strong>Practical Completion</strong> means when:
+                                    <p style="margin: 0;">(a) the Works are complete except for minor defects not preventing use; and</p>
+                                    <p style="margin: 0;">(b) testing and commissioning have been satisfactorily completed.</p>
+                                </li>
+                                <li>
+                                    <strong>Purchaser</strong> means the entity stated in item 1 of Schedule 1.</li>
+                                <li>
+                                    <strong>QBCC</strong> means the Queensland Building and Construction Commission.</li>
+                                <li>
+                                    <strong>NSW Fair Trading</strong> means the regulator responsible for residential building in NSW.</li>
+                                <li>
+                                    <strong>Relevant Authority</strong> means any organisation with statutory jurisdiction over the Works.</li>
+                                <li>
+                                    <strong>Site</strong> means the place identified in item 12 of Schedule 1 where the Works are performed.</li>
+                                <li>
+                                    <strong>Statutory Requirements</strong> include:
+                                    <p style="margin: 0;">(a) laws, regulations, by-laws, orders, and proclamations in the relevant jurisdiction;</p>
+                                    <p style="margin: 0;">(b) required certificates, permits, and approvals;</p>
+                                    <p style="margin: 0;">(c) all associated fees and charges.</p>
+                                </li>
+                                <li>
+                                    <strong>Term</strong> means the period from commencement of work on the Site to Practical Completion unless terminated
+                                    earlier.</li>
+                                <li>
+                                    <strong>The Act</strong> means:
+                                    <p style="margin: 0;">(a) in
+                                        <strong>QLD</strong>: the Queensland Building and Construction Commission Act 1991 (QLD);</p>
+                                    <p style="margin: 0;">(b) in
+                                        <strong>NSW</strong>: the Home Building Act 1989 (NSW), depending on the State listed in Schedule 1.</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </td>
+                    <td class="column right-column">
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.2 – Discrepancies in Contract Documents</div>
+                            <div>
+                                With respect to the Contract Documents, figured prevails over scaled dimensions in a discrepancy. Otherwise, if the Contractor
+                                discovers any inconsistency, ambiguity or discrepancy in any document provided by the Purchaser to the Contractor for the
+                                purpose of carrying out the Works, the Contractor must give the Purchaser written notice of it. The Purchaser, thereupon,
+                                and upon otherwise becoming aware, will direct the Contractor as to the interpretation and construction to be followed. If
+                                compliance with any direction under this clause causes the Contractor to incur more cost than otherwise would have been incurred
+                                had the direction not been given, the reasonable additional costs claimed by the Contractor will be added to the Contract
+                                Sum.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.4 – Authority Approvals and Inspections</div>
+                            <div>
+                                The Contractor will obtain (including payment of all charges and fees) and comply with all Approvals and inspections listed
+                                in item 11 of Schedule 1. The Purchaser must obtain any Approvals and inspections not listed in item 11 of Schedule 1.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.6 – Care of the Works</div>
+                            <div>
+                                Subject to Excepted Risks for which the Purchaser is liable, the Contractor is responsible for care of the whole of the
+                                Works during the Term of the Contract. If loss or damage, other than that caused by an Excepted Risk, occurs to the Works
+                                during the period of the Contractor’s care, the Contractor will rectify such loss or damage. In the event of loss or damage
+                                being caused by any of the Excepted Risks (whether or not in combination with other risks), the Contractor will to the extent
+                                directed by the Purchaser, rectify the loss or damage and such rectification will be a deemed variation.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.7 – Purchaser’s Indemnity</div>
+                            <div>
+                                The Purchaser indemnifies the Contractor in respect of: (a) any damage caused to the Works by any of the Excepted Risks (whether
+                                or not in combination with other risks); and (b) claims in respect of the Purchaser’s right to have the Works carried
+                                out.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.8 – Insurance</div>
+                            <div>
+                                Before commencing the Works, the Contractor will insure against: (a) statutory and common law liability for death of or
+                                injury to persons employed by the Contractor. The insurance cover will be maintained until Practical Completion of the Works.
+                                (b) public liability for an amount not less than $10 million, from the date of execution of the Contract until the expiration
+                                of the Defects Liability Period; and (c) loss or damage to the Works until the Contractor ceases to be responsible for its
+                                care, for an amount no less than the Contract Sum, covering the whole of the Works. The Contractor must also provide to the
+                                Purchaser, on request, evidence in the form of insurance certificates of currency that all required insurances are effected
+                                and maintained.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.10 – Access and Co-operation</div>
+                            <div>
+                                The Purchaser must give the Contractor access to the Site to enable the Contractor to commence and carry out the Works. The
+                                Purchaser is bound by a duty to co-operate and ensure the Contractor’s: (a) performance of the Works is not hindered;
+                                and (b) access is not interrupted, hindered or restricted. If the Purchaser fails to comply with its obligations under
+                                this clause, the Purchaser is liable to the Contractor for any additional costs incurred by the Contractor to make access
+                                to the Site available including costs of delay. Any amounts payable under this clause will be a debt due and payable
+                                upon notice from the Contractor.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.12 – Latent Conditions</div>
+                            <div>
+                                Latent conditions are: (a) all conditions relating to excavated materials above the classification VENM inclusive of contamination
+                                of any kind including contaminated groundwater; (b) all unknown geotechnical conditions including but not limited to
+                                material classification, rock levels and bearing capacity; (c) groundwater affecting the site; (d) any unknown underground
+                                services; (e) underground or inground artificial and man-made structures (including building encroachments); or (f) defects
+                                or deficiencies in an existing building, or prior works, not readily ascertainable by visual inspection. The Contractor,
+                                upon becoming aware of a latent condition while carrying out the Works, will promptly give the Purchaser written notice
+                                of the general nature thereof and provide the following details: (g) the latent condition encountered; and (h) the additional
+                                work, resources, time and cost which the Contractor estimates to be necessary to deal with the latent condition. The
+                                effect of the latent condition will be a deemed variation, priced having no regard to additional cost incurred more than
+                                3 days before the date on which the Contractor gave the notice required.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.15 – Variations</div>
+                            <div>
+                                The Contractor: (a) may in its absolute discretion, but is under no obligation to do so, agree to any variation reasonably
+                                requested by the Purchaser; (b) must ensure that any variation to the Works is put in writing in a variation document,
+                                and a copy given to the Purchaser, within 5 Business Days from the date of agreement, and before any work the subject
+                                of the variation is started. The Contractor: (c) will be entitled to claim payment for variations authorised by the
+                                Purchaser in writing and agreed as to price; and (d) must not start to carry out any work the subject of a variation
+                                until the Purchaser provides the Contractor with written notice, under clause 1.15(c), agreeing to the variation.
+                                Any variation document to be provided by the Contractor under this Contract must: (e) be readily legible; (f) describe
+                                the variation; (g) state the date of the request for the variation; (h) state the Contractor's estimate of any period
+                                of delay to the progress of the Works as a result of the variation; (i) state any adjustment to the Contract Sum
+                                because of the variation, or the method for calculating the adjustment; and (j) state when any adjustment to the
+                                Contract Sum because of the variation is to be: (i) if the variation results in a decrease in the Contract Sum, accounted
+                                for; or (ii) if the variation results in an increase in the Contract Sum, paid (which must not be before any work
+                                the subject of the variation is started). The Purchaser is not permitted to omit any part or parts of the Work without
+                                the Contractor’s prior written consent. The agreed price for the variation will be added to the Contract Sum and
+                                can be included in a payment claim, but the Contractor is not obliged to carry out any variation until such time
+                                as the Purchaser produces evidence, satisfactory to the Contractor, that the Purchaser has the financial capacity
+                                to pay for the variation.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.17 – Defects</div>
+                            <div>
+                                If the Purchaser becomes aware of work done which does not comply with the Contract, the Purchaser may give the Contractor
+                                written notice details thereof. The Purchaser may direct the Contractor to do any one or more of the following: (a)
+                                demolish the work; or (b) reconstruct, replace, or correct the work. If the Contractor fails to comply with the direction
+                                and that failure has not been made good within 5 Business Days after the Contractor receives written notice from
+                                the Purchaser that it intends to have the subject work rectified by others. The Purchaser may have the work rectified
+                                by others and certify the cost incurred as moneys due from the Contractor to the Purchaser.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.19 – Final Payment</div>
+                            <div>
+                                When Practical Completion is achieved, the Contractor is entitled to and must, within two 2 Business Days of a payment claim,
+                                receive the unpaid balance of the Contract Sum or sum together with any other monies which are payable in connection
+                                with this Contract. Should the Contractor not receive from the Purchaser any payment or part of any payment on Practical
+                                Completion by the due date the Contractor is entitled to interest, on the overdue amount, at the rate of 15% p.a.
+                                The Purchaser is not entitled to take possession of the works nor receive any certificates of compliance or similar
+                                document by a Relevant Authority until payment to the Contractor of all monies payable under this Contract has been
+                                made.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.20 – GST</div>
+                            <div>
+                                The Work under this Contract is subject to GST. The Contract Sum and all amounts referred to in this Contract are GST exclusive.
+                                The Purchaser is the party liable to pay the proper amount of GST applicable to the Works. When the Work is varied
+                                or changed the amount payable for GST will be adjusted to include the proper amount of GST applicable to the Work
+                                as varied or changed. The Contractor will include the proper amount of GST in each claim or any final claim and warrants
+                                that the proper amount of GST has been included. This should be quoted as a separate amount otherwise it will be
+                                deemed to be 10% added to the amount claimed. To recover the GST the Contractor must:- (a) be a GST registered entity;
+                                and (b) provide the Purchaser a tax invoice in the form approved by the Australian Taxation Office for the amount
+                                which includes GST.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.21 – Good Faith</div>
+                            <div>
+                                The Purchaser must fulfil all its obligations under the Contract: (a) reasonably; and (b) in good faith.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.23 – Dispute Resolution</div>
+                            <div>
+                                If a dispute or difference (Dispute) concerning this Contract arises between the Purchaser and the Contractor, then either
+                                party must give the other written notice of the dispute adequately identifying and providing details of the dispute.
+                                Within 3 Business Days after giving of such a notice the parties must confer at least once and undertake genuine
+                                and good faith negotiations on a without prejudice basis with a view to resolving the dispute or difference. At any
+                                such conference each party must be represented by someone having the authority to agree resolution methods and settle
+                                the dispute. If in the Contractor’s opinion the Purchaser is not negotiating in good faith, the Contractor may exercise
+                                its discretion to suspend performance of the Works. Such a suspension will entitle the Contractor to an extension
+                                of time, but not delay costs. If the dispute has not been resolved within 28 days of service of the notice of dispute,
+                                the parties may seek redress through legal process.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.24 – Notices</div>
+                            <div>
+                                A notice is deemed to have been given and received: (a) if addressed or delivered to the relevant address in item 1 or 2
+                                of Schedule 1 or that address last communicated in writing to the party giving the notice; or (b) sent to the email address
+                                nominated in item 1 or 2 of Schedule 1 or subsequent alternative email address advised in writing. A notice is served
+                                on the earliest date of: (c) 3 days after posting for a notice sent by post; or (d) when transmitted by email, when the
+                                sender's email system generates a sent email report indicating the sender's date, time and transmission to the recipient's
+                                email address and the sender did not receive an 'out of office' or 'undeliverable' notification.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.26 – Plans and Specifications</div>
+                            <div>
+                                All plans and specifications for work to be done under this Contract, including any variations to those plans and specifications,
+                                are taken to form part of this Contract. Any agreement to vary the plans and specifications for work to be done under
+                                this Contract, must be in writing signed by or on behalf of each party to this Contract. The Contractor warrants the
+                                work to be done under this Contract will be carried out in accordance with the plans and specifications.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.29 – General</div>
+                            <div>
+                                (a) This Contract is governed by the law in force in {!Contract.Account.BillingState}. The parties irrevocably submit to
+                                the non-exclusive jurisdiction of the courts of {!Contract.Account.BillingState}. (b) This Contract may only be varied
+                                or replaced by a document duly executed by the parties. (c) This Contract contains the entire understanding between
+                                the parties as to the subject matter contained in it. All previous agreements, representations, warranties, explanations
+                                and commitments, expressed or implied, affecting this subject matter are superseded by this Contract and have no
+                                effect. (d) If a provision in this Contract is held to be illegal, invalid, void, voidable or unenforceable, that
+                                provision must be read down to the extent necessary to ensure that it is not illegal, invalid, void, voidable or
+                                unenforceable. If it is not possible to read down a provision as required in this clause, that provision is severable
+                                without affecting the validity or enforceability of the remaining part of that provision or the other provisions
+                                in this Contract. (e) The failure of a party at any time to require full or partial performance of any provision
+                                of the Contract will not affect in any way the full right of that party to require that performance of that provision
+                                subsequently. The waiver by any party of a breach of a provision of the Contract will not be deemed a waiver of all
+                                or part of that provision or of any provision or of the right of that party to avail itself of its rights subsequently.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.31 – Digital Signing Approval</div>
+                            <div>
+                                This Contract may be signed electronically via Jotform Sign or any other approved digital platform. The parties agree that
+                                electronic execution shall constitute binding agreement and full enforceability under the Electronic Transactions
+                                Act in both Queensland and New South Wales.
+                            </div>
+                        </div>
+                        <div class="clause">
+                            <div class="clause-title">Clause 1.32 – Cooling-Off Period</div>
+                            <apex:outputPanel rendered="{!Contract.Customer_State__c == 'QLD'}">
+                                <p style="margin: 0;">
+                                    <strong>(QLD)</strong>
+                                </p>
+                                <div>
+                                    Under s.35 of Schedule 1B of the Queensland Building and Construction Commission Act 1991, the Purchaser has a 5-business
+                                    day cooling-off period commencing the day after receiving a signed copy of the Contract and the Consumer Building
+                                    Guide. The Purchaser may withdraw by giving written notice within this period. A fee of $100 plus reasonable out-of-pocket
+                                    expenses will apply.
+                                </div>
+                            </apex:outputPanel>
+                            <apex:outputPanel rendered="{!Contract.Customer_State__c == 'NSW'}">
+                                <p style="margin: 0;">
+                                    <strong>(NSW)</strong>
+                                </p>
+                                <div>
+                                    Under the Home Building Act 1989 (NSW), the Purchaser may cancel the contract within 5 business days after receiving a signed
+                                    copy of the contract. The cancellation must be in writing. The Purchaser may be liable for $100 plus any reasonable
+                                    expenses incurred by the Contractor before cancellation.
+                                </div>
+                            </apex:outputPanel>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="page-break"></div>
+            
+            <br/>
+            <br/>
+            <br/>
+            <div class="line" style="margin: 16px 0;"></div>
+            <h3 style="margin-bottom: 4px;">SIGNATURES</h3>
+            <p style="margin: 0;">Signed for and on behalf of Zinc Roofing Company Pty Ltd as trustee for NYSE Trust T/A Euroclad:</p>
+            <div class="line" style="margin: 16px 0;"></div>
+            <p>Director:</p>
+            <div class="line" style="margin: 16px 0;"></div>
+            <table class="compact-table">
+                <tr>
+                    <td>Director/Secretary</td>
+                </tr>
+                <tr>
+                    <td>Date:
+                        <apex:outputText value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!NOW()}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </table>
+            <div class="line" style="margin: 16px 0;"></div>
+            <br/>
+            <br/>
+             <p>
+                 \s1\
+            </p>         
+            <br/>
+            <p>Signed by the Purchaser:</p>
+            <div class="line" style="margin: 16px 0;"></div>
+            <table>
+                <tr>
+                    <td>{!Contract.Account.Name}</td>
+                </tr>
+                <tr>
+                    <td>Date:
+                        <apex:outputText value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!NOW()}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Template for Builders -->
+            <!-- <apex:outputPanel rendered="{!isBuilder}">
+            </apex:outputPanel> -->
+            
+            <!-- Template for Homeowners -->
+            <!-- <apex:outputPanel rendered="{!isHomeowner}">
+            </apex:outputPanel> -->
+        </body>
+    </html>
+</apex:page>

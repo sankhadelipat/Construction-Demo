@@ -1,0 +1,152 @@
+/* Main chart container */
+.chart-container {
+    height: 400px;
+    position: relative;
+}
+canvas.forecast-chart {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Modal styling */
+.slds-modal__container.custom-container {
+    max-width: 98%;
+    width: 98%;
+    margin: 1% auto;
+    background: white;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow: hidden;
+}
+
+.slds-modal__header {
+    padding: 1rem 1.5rem;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.slds-modal__content {
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.slds-modal__footer {
+    padding: 1rem 1.5rem;
+    background-color: #f8f8f8;
+    border-top: 1px solid #ddd;
+    text-align: right;
+}
+
+/* Embedded chart inside modal */
+.modal-chart-container {
+    height: 250px;
+    margin-bottom: 1rem;
+}
+canvas.modal-chart {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Table */
+.quote-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.custom-quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #333;
+}
+
+.custom-quote-table th {
+    background-color: #f2f2f2;
+    padding: 10px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #ddd;
+}
+
+.custom-quote-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    background-color: white;
+}
+
+/* Status badges */
+.badge-likely {
+    background-color: #ce93d8;
+    color: white;
+}
+.badge-secured {
+    background-color: #2196f3;
+    color: white;
+}
+.badge-pending {
+    background-color: #f44336;
+    color: white;
+}
+.badge-completed {
+    background-color: #9c27b0;
+    color: white;
+}
+
+/* lightning-badge override */
+lightning-badge {
+    font-size: 12px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 1rem;
+    text-transform: capitalize;
+}
+
+.target-section {
+    background-color: #fdfdfd; /* clean white */
+    border: 1px solid #e0e5ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.target-section .slds-form-element__label {
+    font-weight: 600;
+    color: #2a2a2a;
+    font-size: 0.85rem;
+}
+
+.target-input {
+    --slds-c-input-radius-border: 6px;
+    --slds-c-input-color-border: #d8dde6;
+    --slds-c-input-color-border-focus: #0070d2;
+    --slds-c-input-shadow-focus: 0 0 0 1px #0070d2;
+    background: white;
+    min-width: 200px;
+}
+
+.target-save-btn {
+    --slds-c-button-brand-color-background: #0070d2;
+    --slds-c-button-brand-color-background-hover: #005fb2;
+    --slds-c-button-brand-radius-border: 6px;
+    font-weight: 600;
+}
+
+.toggle-icon {
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+    --slds-c-icon-color-foreground: #5f5f5f; /* default grey */
+    transition: transform 0.2s ease-in-out;
+}
+
+.toggle-icon.expanded {
+    transform: rotate(90deg); /* rotate chevron when expanded */
+}

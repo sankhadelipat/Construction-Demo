@@ -1,0 +1,108 @@
+.custom-container {
+    background: #fefefe;
+    border-radius: 0.5rem;
+    color: #2b2b2b;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 1rem 0 0.5rem 0;
+    color: #1a5296;
+    border-left: 5px solid #1a5296;
+    padding-left: 0.5rem;
+}
+
+.worker-card {
+    background: #f4f6f9;
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    cursor: grab;
+    transition: transform 0.1s ease-in-out;
+}
+.worker-card:hover {
+    transform: scale(1.03);
+    background-color: #e5f1fb;
+}
+
+.calendar-panel {
+    padding: 1rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+}
+
+.drop-zone-delete {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 2px dashed #ff6b6b;
+    border-radius: 0.75rem;
+    text-align: center;
+    color: #b20000;
+    font-weight: bold;
+    background-color: #fff5f5;
+    transition: background-color 0.2s ease-in-out;
+}
+.drop-zone-delete:hover {
+    background-color: #ffe5e5;
+    cursor: pointer;
+}
+
+.summary-tile {
+    background: linear-gradient(135deg, #f4f6f9, #ffffff);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+}
+
+.tile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #636363;
+    margin-bottom: 0.5rem;
+}
+
+.tile-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1b5297;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    width: 400px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.modal-body lightning-input {
+    margin-bottom: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}

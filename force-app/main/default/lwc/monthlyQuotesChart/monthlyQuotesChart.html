@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="📊 Value of Quotes Submitted Per Month" icon-name="standard:forecasts">
+        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small target-section">
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="targetRevenue">Target Revenue</label>
+                <div class="slds-form-element__control">
+                    <lightning-input 
+                        type="number" 
+                        formatter="currency"
+                        class="target-input"
+                        value={targetRevenue} 
+                        onchange={handleTargetChange}>
+                    </lightning-input>
+                </div>
+            </div>
+            <lightning-button 
+                class="target-save-btn" 
+                variant="brand" 
+                label="Save" 
+                onclick={saveTargetRevenue}>
+            </lightning-button>
+        </div>
+
+        <div style="height: 400px; padding: 1rem;">
+            <canvas class="monthly-chart"></canvas>
+        </div>
+    </lightning-card>
+</template>

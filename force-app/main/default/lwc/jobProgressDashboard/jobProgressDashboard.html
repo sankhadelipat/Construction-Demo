@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Job Progress Tracker">
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <lightning-combobox
+                name="jobSelector"
+                label="Select Job"
+                value={selectedJobId}
+                options={jobOptions}
+                onchange={handleJobChange}>
+            </lightning-combobox>
+        </div>
+
+        <template if:true={selectedJobRecord}>
+            <c-job-progress-card job-record={selectedJobRecord}></c-job-progress-card>
+        </template>
+    </lightning-card>
+</template>

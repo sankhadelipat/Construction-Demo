@@ -1,0 +1,194 @@
+<template>
+    <div class="slds-box slds-theme_default slds-p-around_medium" style="background-color: #F5F5F5;">
+
+        <h1 class="slds-text-heading_large slds-m-bottom_medium">Project Progress</h1>
+
+        <!-- Top Section: Quoted, Material, Total Cost -->
+        <div class="slds-box slds-theme_default slds-grid slds-wrap slds-m-bottom_large" style="background-color: #FFFFFF;">
+            <div class="top-container">
+                <div class="slds-col slds-size_1-of-3">
+                <div>
+                    <div class="slds-text-title_caps" style="text-align:left; margin:auto;">Quoted vs Actual</div>
+                </div>  
+                <div style="display:flex;">  
+                    <div class="slds-text-heading_medium">{jobRecord.Quoted_Hours__c}</div>
+                    <div class="slds-text-heading_medium" style="margin-left:40px;">{jobRecord.Actual_Hours__c}</div>
+                </div>
+                <div style="display:flex;">
+                    <div class="slds-text-title_caps"><small>Quoted</small></div>
+                    <div class="slds-text-title_caps" style="margin-left:35px;"><small>Actual</small></div>
+                </div> 
+                </div>
+                <div class="slds-col slds-size_1-of-3" style="text-align:left; margin:auto;">
+                    <div class="slds-text-title_caps">Material Cost</div>
+                    <div class="slds-text-heading_medium">${jobRecord.Cost_of_Total_Material_Used__c}</div>
+                    <div class="slds-text-title_caps"><small>Actual</small></div>
+                </div>
+                <div class="slds-col slds-size_1-of-3" style="text-align:left; margin:auto;">
+                    <div class="slds-text-title_caps">Total Cost</div>
+                    <div class="slds-text-heading_medium">${jobRecord.Total_Actual_Cost__c}</div>
+                    <div class="slds-text-heading_small">${jobRecord.Final_Quoted_Price__c}</div>
+                </div>
+            </div>
+        </div>
+
+       <div class="slds-box slds-theme_default slds-m-around_medium" style="background-color: #FFFFFF;">
+        <div class="warning-box">
+            <div class="warning-percentage">75%</div>
+            <div class="warning-text">Warning-Level</div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            
+            <!-- Left: Gauge -->
+            <div class="slds-col slds-size_1-of-2" style="display: flex; justify-content: center; align-items: center;">
+                <div class="gauge-container">
+                    <canvas class="gauge-chart" lwc:dom="manual" width="200" height="100"></canvas>
+                    <div class="slds-text-title_bold slds-m-bottom_small" style="margin-top:10px;">Usage Progress</div>
+                </div>
+            </div>
+
+            <!-- Right: Budget Table -->
+            <!-- Right: Budget Remaining Table -->
+            <div class="slds-col slds-size_1-of-2">
+                <div class="budget-table-container">
+
+                    <div class="slds-text-title_bold slds-m-bottom_small">Budget Remaining</div>
+
+                    <table class="budget-table">
+                        <thead>
+                            <tr>
+                                <th> </th>
+                                <th>Quoted</th>
+                                <th>Actual</th>
+                                <th>Remaining</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Quote Price</td>
+                                <td>${jobRecord.Final_Quoted_Price__c}</td>
+                                <td>${jobRecord.Total_Actual_Cost__c}</td>
+                                <td>${totalRemaining}</td>
+                            </tr>
+                            <tr>
+                                <td>Labor</td>
+                                <td>{jobRecord.Quoted_Hours__c} h</td>
+                                <!--td>{jobRecord.Actual_Hours__c} h</td-->
+                                <td><span class={actualHoursClass}>{jobRecord.Actual_Hours__c}</span> h</td>
+                                <td>{laborRemaining} h</td>
+                            </tr>
+                            <tr>
+                                <td>Materials</td>
+                                <td>{jobRecord.Total_Material_Used__c} kg</td>
+                                <!--td>{jobRecord.Total_Materials_Used__c} kg</td-->
+                                <td><span class={actualMaterialsClass}>{jobRecord.Total_Materials_Used__c}</span> kg</td>
+                                <td>{materialRemaining} kg</td>
+                            </tr>
+                            <tr>
+                                <td>C.O.G.S</td>
+                                <td>${quotedCOGS}</td>
+                                <td>${actualCOGS}</td>
+                                <td>${remainingCOGS}</td>
+                            </tr>
+                            <!--tr>
+                                <td>Total</td>
+                                <td>${jobRecord.Final_Quoted_Price__c}</td>
+                                <td>${jobRecord.Total_Actual_Cost__c}</td>
+                                <td>${totalRemaining}</td>
+                            </tr-->
+                            <tr>
+                                <td>Profit</td>
+                                <td>${quotedProfit}</td>
+                                <td>${actualProfit}</td>
+                                <td></td>
+                                <!--td>${remainingProfit}</td-->
+                            </tr>
+                            <tr>
+                                <td>Margin</td>
+                                <td class={quotedMarginClass}>{quotedGrossMargin}%</td>
+                                <td class={actualMarginClass}>{actualGrossMargin}%</td>
+                                <td></td>
+                                <!--td class={remainingMarginClass}>{remainingGrossMargin}%</td-->
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--div class="profit-table-container">
+                    <div class="slds-text-title_bold slds-m-bottom_small">Profit Details</div>
+                    <table class="profit-table">
+                        <thead>
+                            <tr>
+                                <th>Gross profit ($)</th>
+                                <th>Gross margin (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <td>{grossProfit}</td>
+                            <td>{grossMargin}</td>
+                        </tbody>
+                    </table>
+                </div-->
+            </div>
+
+        </div>
+    </div>
+
+        <!-- Progress bars -->
+        <div class="slds-box slds-theme_default slds-m-bottom_large" style="background-color: #FFFFFF;">
+            <div class="slds-text-title_bold"> % of Labour Used </div>
+            <lightning-progress-bar value={labourUsedPercent} class="slds-m-vertical_small"></lightning-progress-bar>
+
+            <div class="slds-text-title_bold"> % of Material Used </div>
+            <lightning-progress-bar value={materialUsedPercent} class="slds-m-vertical_small"></lightning-progress-bar>
+
+            <div class="slds-text-title_bold"> Total Budget % Used </div>
+            <lightning-progress-bar value={totalBudgetUsedPercent} variant="warning" class="slds-m-vertical_small"></lightning-progress-bar>
+        </div>
+
+        <!-- Colored Bar Chart -->
+        <div class="slds-box slds-theme_default slds-p-around_medium">
+
+            <div class="chart-container">
+                <div class="chart-grid">
+                    <!-- Y-Axis -->
+                    <div class="y-axis">
+                        <div class="y-label">50%</div>
+                        <div class="y-label">40%</div>
+                    </div>
+
+                    <!-- Bar and X-Axis -->
+                    <div class="bar-area">
+                        <div class="bar-wrapper">
+                            <div class="bar quoted" style={quotedStyle}></div>
+                            <div class="bar actual-used" style={actualUsedStyle}></div>
+                            <div class="bar remaining" style={remainingStyle}></div>
+                        </div>
+                        <div class="x-axis">
+                            <div class="x-label">0%</div>
+                            <div class="x-label">25%</div>
+                            <div class="x-label">50%</div>
+                            <div class="x-label">75%</div>
+                            <div class="x-label">100%</div>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <!-- Legend -->
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color quoted"></span> Quoted
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color actual-used"></span> Actual Used
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color remaining"></span> Remaining Budget
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</template>

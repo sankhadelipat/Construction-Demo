@@ -1,0 +1,50 @@
+.alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    color: #856404;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    border-radius: 0.25rem;
+}
+
+.subtext {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Risk text colors */
+.slds-text-color_success {
+    color: green;
+    font-weight: bold;
+}
+
+.slds-text-color_error {
+    color: red;
+    font-weight: bold;
+}
+.custom-card {
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.custom-card-gray {
+    background-color: #f3f3f3; /* Light gray */
+}
+
+.custom-card-white {
+    background-color: #ffffff; /* White */
+}
+.title-section {
+    background-color: #f3f3f3;
+    padding: 1rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.content-section {
+    background-color: #ffffff;
+    border-radius: 0 0 0.5rem 0.5rem;
+}

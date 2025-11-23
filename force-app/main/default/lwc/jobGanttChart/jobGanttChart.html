@@ -1,0 +1,81 @@
+<template>
+    <div class="chart-container">
+        <!-- Month Header Row -->
+        <div class="month-week-header">
+            <!-- Left Placeholder -->
+            <div class="left-placeholder"></div>
+
+            <div class="month-week-grid">
+                <!-- Month Row -->
+                <div class="month-row">
+                    <template for:each={months} for:item="month">
+                        <div key={month.label} class="month-span span-4">{month.label}</div>
+                    </template>
+                </div>
+
+                <!-- Week Row -->
+                <div class="week-row">
+                    <template for:each={weeks} for:item="week">
+                        <div key={week.key} class="week-cell">{week.label}</div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Group Rows -->
+        <template for:each={groupedProjects} for:item="project">
+            <div key={project.projectName} class="project-group">
+
+                <!-- Project Title with Toggle -->
+                <div class="project-title">
+                    <span
+                        class="toggle-arrow"
+                        onclick={toggleExpand}
+                        data-project-name={project.projectName}>
+                        {project.arrow}
+                    </span>
+                    {project.projectName}
+                </div>
+
+                <!-- Phase Rows (Only if Expanded) -->
+                <template if:true={project.isExpanded}>
+                    <template for:each={project.phases} for:item="phase">
+                        <div key={phase.key} class="row">
+                            <!-- Phase Name -->
+                            <div class="phase-name">↳ {phase.phase}</div>
+
+                            <!-- Timeline Cells -->
+                            <div class="timeline">
+                                <template for:each={phase.timelineCells} for:item="cell">
+                                    <div key={cell.key} class="timeline-cell">
+                                        <template if:true={cell.visible}>
+                                            <div
+                                                class="bar"
+                                                style={cell.barStyle}
+                                                data-tooltip={cell.tooltip}
+                                                data-start={cell.barStart}
+                                                data-end={cell.barEnd}
+                                                data-record-id={cell.projectId}
+                                                data-phase-name={phase.phase}
+                                                onclick={handleBarClick}
+                                                onmouseover={handleMouseOver}
+                                                onmousemove={handleMouseMove}
+                                                onmouseout={handleMouseOut}>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+            </div>
+        </template>
+
+        <!-- Tooltip Display -->
+        <template if:true={tooltip.visible}>
+            <div class="custom-tooltip" style={tooltip.style}>{tooltip.text}</div>
+        </template>
+    </div>
+</template>

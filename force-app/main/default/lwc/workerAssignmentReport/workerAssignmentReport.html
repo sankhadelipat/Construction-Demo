@@ -1,0 +1,109 @@
+<template>
+    <lightning-card title="👷 Worker Assignment Report" icon-name="utility:worker_type">
+        <div class="slds-grid slds-wrap slds-p-around_medium slds-gutters">
+
+            <!-- LEFT COLUMN: Worker List -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <template if:true={workerOptions.length}>
+                    <ul class="worker-card-list">
+                        <template for:each={workerOptions} for:item="worker">
+                            <li key={worker.value}
+                                class="worker-card {worker.value === selectedWorkerId ? 'selected' : ''}"
+                                onclick={handleWorkerClick}>
+                                <lightning-icon icon-name="standard:employee"
+                                                size="x-small"
+                                                class="slds-m-right_small">
+                                </lightning-icon>
+                                <span>{worker.label}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+
+                <!-- Date Range Filter -->
+                <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col">
+                        <lightning-input type="date"
+                                         label="Start Date"
+                                         value={startDate}
+                                         onchange={handleStartDateChange}>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col">
+                        <lightning-input type="date"
+                                         label="End Date"
+                                         value={endDate}
+                                         onchange={handleEndDateChange}>
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <!-- Job Assignments -->
+                <template if:true={assignments.length}>
+                    <div class="slds-box slds-p-around_small slds-m-bottom_medium">
+                        <template for:each={assignments} for:item="job">
+                            <lightning-tile key={job.Job__c}
+                                            label={job.Job__r.Name}
+                                            type="media"
+                                            class="slds-m-bottom_small">
+                                <lightning-icon slot="media"
+                                                icon-name="standard:job_profile"
+                                                alternative-text="Job"
+                                                size="small">
+                                </lightning-icon>
+                                <p class="slds-text-body_regular slds-m-top_x-small">
+                                    {job.Start_Date__c} → {job.End_Date__c}
+                                </p>
+                            </lightning-tile>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Badge -->
+                <template if:true={selectedWorkerId}>
+                    <div class="slds-m-bottom_small">
+                        <lightning-badge class="slds-badge_lightest">
+                            <lightning-icon icon-name="utility:event"
+                                            size="xx-small"
+                                            class="slds-m-right_x-small">
+                            </lightning-icon>
+                            Next Free: {nextAvailableDate}
+                        </lightning-badge>
+                    </div>
+                </template>
+
+                <!-- Pie Chart -->
+                <div class="chart-container slds-align_absolute-center">
+                    <canvas lwc:dom="manual" class="assignment-pie-chart"></canvas>
+                </div>
+
+                <!-- Free Dates Section -->
+                <template if:true={freeDateRanges.length}>
+                    <div class="slds-box slds-m-top_medium">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">📅 Available Dates</h3>
+                        <ul class="slds-list_dotted">
+                            <template for:each={freeDateRanges} for:item="range">
+                                <li key={range.id}>
+                                    {range.start} → {range.end}
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+
+        <!-- Error -->
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-m-bottom_small slds-col slds-size_1-of-1">
+                ⚠️ {error}
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

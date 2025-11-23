@@ -1,0 +1,54 @@
+<template>
+    <lightning-card>
+        <div class="weather-wrapper">
+            <div class="header">
+                <lightning-icon icon-name="utility:warning" size="medium" class="warning-icon"></lightning-icon>
+                <h2 class="header-title">Weather Delay Manager</h2>
+            </div>
+
+            <div class="input-group">
+                <lightning-combobox
+                    name="state"
+                    label="Job Site City"
+                    value={selectedState}
+                    placeholder="Select State"
+                    options={stateOptions}
+                    onchange={handleStateChange}>
+                </lightning-combobox>
+                
+                <lightning-combobox
+                    name="weather"
+                    label="Weather Condition"
+                    value={selectedWeather}
+                    placeholder="Select Weather"
+                    options={weatherOptions}
+                    onchange={handleWeatherChange}>
+                </lightning-combobox>
+
+                <lightning-combobox
+                    name="days"
+                    label="Delay (Days)"
+                    value={selectedDays}
+                    placeholder="Select Days"
+                    options={daysOptions}
+                    onchange={handleDaysChange}>
+                </lightning-combobox>
+            </div>
+
+            <div class="button-section">
+                <lightning-button
+                    label="Apply Delay"
+                    variant="brand"
+                    onclick={handleConfirm}>
+                </lightning-button>
+            </div>
+
+            <template if:true={showSuccess}>
+                <div class="success-msg">
+                    <lightning-icon icon-name="utility:success" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    Assignments successfully delayed!
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

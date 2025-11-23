@@ -1,0 +1,26 @@
+<template>
+    <lightning-card>
+        <!-- Title Section -->
+        <div class="title-section">
+            <h2 class="slds-text-heading_small">👷 Worker Shortage Prediction</h2>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section slds-p-around_medium">
+            <template if:true={showWarning}>
+                <div class="alert slds-m-bottom_medium slds-p-around_small slds-theme_warning slds-box">
+                    <lightning-icon icon-name="utility:warning" alternative-text="Warning" size="small" class="slds-m-right_small"></lightning-icon>
+                    <span class="slds-text-heading_small">You’ll have too few workers soon</span>
+                </div>
+                <p class="subtext">Consider assigning more workers to upcoming projects.</p>
+            </template>
+
+            <lightning-datatable
+                key-field="weekStart"
+                data={records}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

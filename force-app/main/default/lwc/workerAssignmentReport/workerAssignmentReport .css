@@ -1,0 +1,54 @@
+.chart-container {
+        width: 100%;
+        max-width: 280px;
+        height: 280px;
+        padding: 10px;
+        border-radius: 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        background-color: #fefefe;
+    }
+
+	.slds-theme_shade {
+    background-color: #e3f3ff;
+    border-left: 4px solid #0070d2;
+}
+
+.worker-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.worker-card {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+    color: #1c1c1c;
+}
+
+.worker-card:hover {
+    background-color: #f3faff;
+}
+
+.worker-card.selected {
+    background-color: #d0e9ff;
+    border-left: 4px solid #0070d2;
+    font-weight: 600;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    padding: 10px;
+    border-radius: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    background-color: #fefefe;
+}

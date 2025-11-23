@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Labour Status (This Month)" icon-name="utility:people">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters_medium">
+                
+                <!-- 📊 Chart Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="chart-container">
+                        <canvas lwc:dom="manual" class="chart-canvas"></canvas>
+                        <button class="export-button" onclick={exportCSV}>
+                            ⬇ Export to CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ℹ️ Info Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                    <div class="info-container">
+                        
+                        <!-- ✅ Status Banner -->
+                        <template if:true={isWorkerShort}>
+                            <div class="status-banner slds-theme_warning">
+                                ⚠ Not enough workers available
+                            </div>
+                        </template>
+                        <template if:false={isWorkerShort}>
+                            <div class="status-banner slds-theme_success">
+                                ✅ Workers available
+                            </div>
+                        </template>
+
+                        <!-- 👷 Assigned Workers -->
+                        <div class="info-card assigned-card">
+                            <div class="section-header">👷 Assigned Workers: {assigned.length}</div>
+                            <ul>
+                                <template for:each={assignedView} for:item="worker">
+                                    <li key={worker.name} class="dot dot-blue">
+                                        {worker.name} — Available from {worker.availableFrom}
+                                    </li>
+                                </template>
+                            </ul>
+                            <template if:true={showAssignedToggle}>
+                                <a href="#" onclick={toggleAssigned}>{assignedToggleLabel}</a>
+                            </template>
+                        </div>
+
+                        <!-- 🟡 Available Workers -->
+                        <div class="info-card available-card">
+                            <div class="section-header">🟡 Available Workers: {available.length}</div>
+                            <ul>
+                                <template for:each={availableView} for:item="worker">
+                                    <li key={worker.name} class="dot dot-yellow">{worker.name}</li>
+                                </template>
+                            </ul>
+                            <template if:true={showAvailableToggle}>
+                                <a href="#" onclick={toggleAvailable}>{availableToggleLabel}</a>
+                            </template>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </lightning-card>
+</template>

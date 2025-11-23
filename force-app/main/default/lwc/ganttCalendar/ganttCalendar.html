@@ -1,0 +1,36 @@
+<template>
+    <div class="scheduler-container">
+        <div class="calendar-panel">
+            <template for:each={months} for:item="month">
+                <div key={month.label} class="month-section">
+                    <div class="month-label">{month.label}</div>
+                    <div class="days-row">
+                        <template for:each={month.days} for:item="day">
+                            <div key={day.iso}
+                                 class={day.cellClass}
+                                 data-date={day.iso}
+                                 ondragover={handleDragOver}
+                                 ondrop={handleDrop}>
+                                <div class="day-number">{day.label}</div>
+                                <template for:each={day.assignments} for:item="assignment">
+                                    <div key={assignment.Id}
+                                         class={assignment.cssClass}
+                                         data-assignment-id={assignment.Id}
+                                         draggable="true"
+                                         ondragstart={handleAssignmentDragStart}>
+                                        <template if:true={assignment.Labour__r}>
+                                            {assignment.Labour__r.Name}
+                                        </template>
+                                        <template if:false={assignment.Labour__r}>
+                                            [Missing Worker]
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

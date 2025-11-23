@@ -1,0 +1,32 @@
+.target-section {
+    background-color: #fdfdfd;
+    border: 1px solid #e0e5ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.target-section .slds-form-element__label {
+    font-weight: 600;
+    color: #2a2a2a;
+    font-size: 0.85rem;
+}
+
+.target-input {
+    --slds-c-input-radius-border: 6px;
+    --slds-c-input-color-border: #d8dde6;
+    --slds-c-input-color-border-focus: #0070d2;
+    --slds-c-input-shadow-focus: 0 0 0 1px #0070d2;
+    background: white;
+    min-width: 200px;
+}
+
+.target-save-btn {
+    --slds-c-button-brand-color-background: #0070d2;
+    --slds-c-button-brand-color-background-hover: #005fb2;
+    --slds-c-button-brand-radius-border: 6px;
+    font-weight: 600;
+}

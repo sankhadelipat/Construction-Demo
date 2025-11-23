@@ -1,0 +1,114 @@
+.scheduler-container {
+        display: flex;
+        flex-direction: row;
+        min-height: 600px;
+        overflow: auto;
+    }
+
+    .calendar-panel {
+        flex: 4;
+        padding: 1rem;
+        background: #f7f9fc;
+        border-right: 1px solid #ccc;
+    }
+
+    .month-section {
+        margin-bottom: 2rem;
+    }
+
+    .month-label {
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .days-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .day-cell {
+        flex: 0 0 calc(100% / 30 - 4px);
+        background: white;
+        border: 1px solid #ddd;
+        padding: 6px;
+        border-radius: 4px;
+        min-height: 60px;
+        position: relative;
+    }
+
+    .day-number {
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .assignment-box {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        border: 1px solid #badbcc;
+        border-radius: 4px;
+        margin-top: 2px;
+        padding: 2px 4px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .labour-panel {
+        flex: 1;
+        padding: 1rem;
+        background: #f0f2f5;
+    }
+
+    .labour-header {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+
+    .labour-item {
+        background: #e3e3e3;
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+        cursor: grab;
+    }
+
+    .labour-item:active {
+        cursor: grabbing;
+    }
+
+    .assignment-box {
+        border-radius: 4px;
+        margin-top: 2px;
+        padding: 2px 4px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .assignment-box.active {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        border: 1px solid #badbcc;
+    }
+
+    .assignment-box.leave {
+        background-color: #f8d7da;
+        color: #842029;
+        border: 1px solid #f5c2c7;
+    }
+
+    .day-cell {
+        padding: 8px;
+        border: 1px solid #ccc;
+        min-height: 80px;
+        position: relative;
+    }
+
+    .weekend {
+        background-color: #f3f3f3;
+        color: #999;
+    }

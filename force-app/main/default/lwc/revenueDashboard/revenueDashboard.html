@@ -1,0 +1,29 @@
+<template>
+    <div class="dashboard-container">
+        
+        <!-- Top Row -->
+        <div class="top-row">
+            <div class="top-left">
+                <c-monthly-quotes-chart></c-monthly-quotes-chart>
+            </div>
+            <div class="top-right">
+                <c-quote-status-chart></c-quote-status-chart>
+            </div>
+        </div>
+
+        <!-- Middle Row -->
+        <div class="middle-row">
+            <div class="middle-left">
+                <c-residential-commercial-chart></c-residential-commercial-chart>
+            </div>
+            <div class="middle-right">
+                <c-project-stage-chart></c-project-stage-chart>
+            </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="bottom-row">
+            <c-quote-dashboard></c-quote-dashboard>
+        </div>
+    </div>
+</template>

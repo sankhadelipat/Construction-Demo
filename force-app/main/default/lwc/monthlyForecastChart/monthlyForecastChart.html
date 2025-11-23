@@ -1,0 +1,222 @@
+<template>
+    <lightning-card title="📊 Monthly Forecast – Pipeline" icon-name="standard:calibration">
+        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small target-section">
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="targetRevenue">Target Revenue</label>
+                    <div class="slds-form-element__control">
+                        <lightning-input 
+                            type="number" 
+                            formatter="currency"
+                            value={targetRevenue} 
+                            onchange={handleTargetChange}
+                            placeholder="Enter target revenue"
+                            class="target-input">
+                        </lightning-input>
+                    </div>
+                </div>
+                <lightning-button 
+                    class="target-save-btn"
+                    variant="brand" 
+                    label="Save Target" 
+                    onclick={saveTargetRevenue}>
+                </lightning-button>
+            </div>
+        <div class="chart-container">
+            <canvas class="forecast-chart"></canvas>
+        </div>
+    </lightning-card>
+
+    <!-- Modal -->
+    <template if:true={modalVisible}>
+        <section role="dialog" tabindex="-1" class="custom-modal slds-modal slds-fade-in-open">
+            <div class="slds-modal__container custom-container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">{selectedMonthLabel} – Quotes To Convert</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <!-- Embedded chart -->
+                    <div class="modal-chart-container">
+                        <canvas class="modal-chart"></canvas>
+                    </div>
+
+                    <!-- Quotes table -->
+                    <template if:true={selectedQuotes.length}>
+                        <div class="quote-table-container">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered custom-quote-table">
+                                <thead>
+                                    <tr class="table-header-row">
+
+                                        <th>Job Name</th>
+                                        <th>Status</th>
+                                        <th>Close Date</th>
+                                        <th>Quote Value</th>
+                                        <th>Phase</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={selectedQuotes} for:item="quote">
+                                        <tr key={quote.Id}>
+                                            <td>
+                                                <lightning-icon 
+                                                    icon-name="utility:chevronright" 
+                                                    size="x-small" 
+                                                    class={quote.iconClass}
+                                                    onclick={handleRowToggle}
+                                                    data-id={quote.Id}>
+                                                </lightning-icon>
+                                            {quote.Name}</td>
+                                            <td>
+                                                <lightning-badge label={quote.Quote_Status__c} class={quote.statusClass}></lightning-badge>
+                                            </td>
+                                            <td>{quote.CloseDate__c}</td>
+                                            <!--td>${quote.displayValue}</td-->
+                                            <td>
+                                                <lightning-input 
+                                                    type="number"
+                                                    formatter="currency"
+                                                    value={quote.displayValue}
+                                                    data-id={quote.Id}
+                                                    onchange={handleQuoteValueChange}>
+                                                </lightning-input>
+                                            </td>
+                                            <template if:true={quote.isCompleted}>
+                                                <td>
+                                                    <lightning-combobox
+                                                        value={quote.noOfPhases}
+                                                        data-id={quote.Id}
+                                                        options={phaseOptions}
+                                                        onchange={handlePhaseChange}>
+                                                    </lightning-combobox>
+                                                </td>
+                                            </template>
+                                        </tr>
+
+                                        <!-- Details row (only shows if expanded) -->
+                                        <template if:true={quote.isExpanded}>
+                                            <tr key={quote.Id}>
+                                                <td colspan="5" class="slds-cell-wrap slds-p-around_small slds-theme_shade">
+                                                    <table class="slds-table slds-table_cell-buffer slds-table_bordered custom-quote-table">
+                                                        <thead>
+                                                            <tr class="table-header-row">
+                                                                <template if:true={quote.isCompleted}>
+                                                                    <th>Phase</th>
+                                                                </template>
+                                                                <th>Start Date</th>
+                                                                <th>End Date</th>
+                                                                <template if:true={quote.isCompleted}>
+                                                                    <th>Value of Work</th>
+                                                                </template>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <template for:each={quote.phases} for:item="ph">
+                                                                <tr key={ph.phaseNumber}>
+                                                                    <template if:true={quote.isCompleted}>
+                                                                        <td>Phase {ph.phaseNumber}</td>
+                                                                    </template>
+                                                                    <template if:true={quote.isCompleted}>
+                                                                        <td>
+                                                                            <lightning-input 
+                                                                                type="date"
+                                                                                value={ph.startDate}
+                                                                                data-quote-id={quote.Id}
+                                                                                data-field="startDate"
+                                                                                onchange={handlePhaseDateChange}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                        <td>
+                                                                            <lightning-input 
+                                                                                type="date"
+                                                                                value={ph.endDate}
+                                                                                data-quote-id={quote.Id}
+                                                                                data-phase={ph.phaseNumber}
+                                                                                data-field="endDate"
+                                                                                onchange={handlePhaseDateChange}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                        <td>
+                                                                            <lightning-input 
+                                                                                type="number"
+                                                                                formatter="currency"
+                                                                                value={ph.workVal}
+                                                                                data-quote-id={quote.Id}
+                                                                                data-phase={ph.phaseNumber}
+                                                                                data-field="workVal"
+                                                                                onchange={handlePhaseDateChange}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                    </template>
+                                                                    <template if:false={quote.isCompleted}>
+                                                                        <td>
+                                                                            <lightning-input 
+                                                                                type="date"
+                                                                                value={quote.Start_Date__c}
+                                                                                data-quote-id={quote.Id}
+                                                                                data-field="startDate"
+                                                                                onchange={handleQuoteDateChange}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                        <td>
+                                                                            <lightning-input 
+                                                                                type="date"
+                                                                                value={quote.CloseDate__c}
+                                                                                data-quote-id={quote.Id}
+                                                                                data-field="endDate"
+                                                                                onchange={handleQuoteDateChange}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                    </template>    
+                                                                </tr>
+                                                            </template>
+                                                            <tr>
+                                                                <template if:true={quote.isCompleted}>
+                                                                    <td colspan="4" class="slds-text-align_right">
+                                                                        <lightning-button 
+                                                                            label="Save Phase Details"
+                                                                            variant="brand"
+                                                                            onclick={savePhaseDates}
+                                                                            data-quote-id={quote.Id}>
+                                                                        </lightning-button>
+                                                                    </td>
+                                                                </template>
+                                                                <template if:false={quote.isCompleted}>
+                                                                    <td colspan="4" class="slds-text-align_right">
+                                                                        <lightning-button 
+                                                                            label="Save Phase Details"
+                                                                            variant="brand"
+                                                                            onclick={saveQuotePhaseDates}
+                                                                            data-quote-id={quote.Id}>
+                                                                        </lightning-button>
+                                                                    </td>
+                                                                </template>
+                                                            </tr>
+                                                        </tbody>
+                                                    <!--div class="quote-details">
+                                                        <p><b>Customer:</b> {quote.Customer__c}</p>
+                                                        <p><b>Owner:</b> {quote.OwnerName}</p>
+                                                        <p><b>Description:</b> {quote.Description__c}</p>
+                                                    </div-->
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template if:false={selectedQuotes.length}>
+                        <p>No quotes found for this month.</p>
+                    </template>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Close</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

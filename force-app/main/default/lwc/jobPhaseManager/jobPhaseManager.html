@@ -1,0 +1,201 @@
+<template>
+    <lightning-card title="🧱 Job Phase Manager">
+        <div class="slds-p-around_medium custom-container">
+
+            <!-- Job & Phase Selection -->
+            <div class="section-title">1️⃣ Select Job and Phase</div>
+            <div class="slds-grid slds-wrap slds-gutters_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        name="job"
+                        label="Select Job"
+                        value={selectedJobId}
+                        placeholder="Select a Job"
+                        options={jobOptions}
+                        onchange={handleJobChange}>
+                    </lightning-combobox>
+                </div>
+
+                <template if:true={showPhasePicklist}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox
+                            name="phase"
+                            label="Select Phase"
+                            value={selectedPhase}
+                            placeholder="Select a Phase"
+                            options={phaseOptions}
+                            onchange={handlePhaseChange}>
+                        </lightning-combobox>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Phase Dates -->
+            <template if:true={selectedPhase}>
+                <div class="section-title">📅 Phase Date Configuration</div>
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                    <div class="slds-grid slds-wrap slds-gutters_medium">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input 
+                                type="date" 
+                                label="Start Date" 
+                                value={startDate} 
+                                onchange={handleStartDateChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input 
+                                type="date" 
+                                label="End Date" 
+                                value={endDate} 
+                                onchange={handleEndDateChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-align_absolute-center slds-m-top_medium">
+                            <lightning-button 
+                                label="Save Phase Dates" 
+                                variant="brand" 
+                                onclick={handleSave}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Calendar & Workers -->
+            <template if:true={startDate}>
+                <div class="section-title">👷 Worker Assignment Calendar</div>
+                <div class="calendar-panel">
+                    <!-- Top Right Controls -->
+                    <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                        <lightning-button-icon
+                            icon-name="utility:refresh"
+                            alternative-text="Refresh Assignments"
+                            title="Refresh Assignments"
+                            onclick={handleRefreshAssignments}
+                            class="slds-m-right_x-small"
+                            variant="bare">
+                        </lightning-button-icon>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Cancel Calendar"
+                            title="Cancel Calendar"
+                            onclick={handleCancelCalendar}
+                            variant="bare">
+                        </lightning-button-icon>
+                    </div>
+
+                    <div class="slds-grid slds-gutters">
+                        <!-- Worker List -->
+                        <div class="slds-col slds-size_1-of-4">
+                            <div class="slds-text-heading_small slds-m-bottom_small">Available Workers</div>
+                            <template for:each={workers} for:item="worker">
+                                <div key={worker.Id}
+                                     class="slds-box slds-m-bottom_x-small slds-p-around_x-small worker-card"
+                                     draggable="true"
+                                     data-id={worker.Id}
+                                     ondragstart={handleDragStart}>
+                                    {worker.Name}
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Calendar Display -->
+                        <div class="slds-col slds-size_3-of-4">
+                            <c-gantt-calendar
+                                job-id={selectedJobId}
+                                assignments={assignments}
+                                onstartworkerassignment={handleAssignWorker}
+                                onassignmentdragstart={handleAssignmentDragStart}>
+                            </c-gantt-calendar>
+
+                            <!-- Drop to Remove -->
+                            <div class="drop-zone-delete"
+                                 ondragover={allowDrop}
+                                 ondrop={handleDropToDelete}>
+                                🗑️ Drop Here to Remove Assignment
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Projection Data -->
+            <template if:true={projectionData}>
+                <div class="section-title">📊 Job Completion Projection</div>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+
+                    <!-- Estimated Hours -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <div class="summary-tile slds-box slds-p-around_medium">
+                            <div class="tile-header">
+                                <lightning-icon icon-name="utility:clock" size="small" class="slds-m-right_small"></lightning-icon>
+                                <strong>Estimated Hours</strong>
+                            </div>
+                            <div class="tile-value">{projectionData.estimatedHours}</div>
+                        </div>
+                    </div>
+
+                    <!-- Remaining Hours -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <div class="summary-tile slds-box slds-p-around_medium">
+                            <div class="tile-header">
+                                <lightning-icon icon-name="utility:hourglass" size="small" class="slds-m-right_small"></lightning-icon>
+                                <strong>Remaining Hours</strong>
+                            </div>
+                            <div class="tile-value">{projectionData.remainingHours}</div>
+                        </div>
+                    </div>
+
+                    <!-- Projected Days -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                        <div class="summary-tile slds-box slds-p-around_medium">
+                            <div class="tile-header">
+                                <lightning-icon icon-name="utility:date_input" size="small" class="slds-m-right_small"></lightning-icon>
+                                <strong>Projected Days</strong>
+                            </div>
+                            <div class="tile-value">{projectionData.projectedDays}</div>
+                        </div>
+                    </div>
+
+                </div>
+            </template>
+
+            <template if:true={projectionError}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    ⚠️ {projectionError}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+
+    <!-- Assign Worker Modal -->
+    <template if:true={showAssignModal}>
+        <div class="modal-backdrop">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Assign Worker</h2>
+                </div>
+                <div class="modal-body">
+                    <lightning-input
+                        type="date"
+                        label="Start Date"
+                        value={startDate}
+                        onchange={handleStartDateChange}>
+                    </lightning-input>
+                    <lightning-input
+                        type="date"
+                        label="End Date"
+                        value={endDate}
+                        onchange={handleEndDateChange}>
+                    </lightning-input>
+                </div>
+                <div class="modal-footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeAssignModal}></lightning-button>
+                    <lightning-button variant="brand" label="Confirm" onclick={handleAssignConfirm}></lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Widget Margin">
+        <div class="slds-m-around_medium">
+            <template if:true={quote}>
+                <div class={marginClass}>
+                    <lightning-formatted-number 
+                        value={marginPercent}
+                        format-style="percent"
+                        maximum-fraction-digits="2">
+                    </lightning-formatted-number>
+                </div>
+
+                <lightning-button 
+                    label={viewLabel}
+                    onclick={toggleView}
+                    variant="brand"
+                    class="slds-m-top_medium">
+                </lightning-button>
+
+                <template if:true={showDetails}>
+                    <div class="slds-m-top_medium">
+                        <p><strong>Quoted Revenue:</strong> ₹{quote.Quoted_Revenue__c.value}</p>
+                        <p><strong>Actual Cost:</strong> ₹{quote.Actual_Cost__c.value}</p>
+                        <p><strong>Quoted Margin:</strong> ₹{quote.Quoted_Margin__c.value}</p>
+                        <p><strong>Margin Variance:</strong> ₹{quote.Margin_Variance__c.value}</p>
+                        <p><strong>Margin Variance %:</strong> 
+                            <lightning-formatted-number 
+                                value={marginPercent}
+                                format-style="percent"
+                                maximum-fraction-digits="2">
+                            </lightning-formatted-number>
+                        </p>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={quote}>
+                <p>⚠️ Loading quote record or fields not available.</p>
+                <p><strong>Record Id:</strong> {recordId}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

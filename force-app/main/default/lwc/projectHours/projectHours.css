@@ -1,0 +1,32 @@
+.hours-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.75rem;
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.hours-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 600;
+    color: #444;
+}
+
+.value {
+    font-weight: 700;
+    color: #16325c; /* Salesforce blue */
+}
+
+.highlight {
+    color: #0070d2; /* Lightning blue */
+    font-size: 1.2rem;
+}
