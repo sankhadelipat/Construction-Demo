@@ -28,6 +28,12 @@ public class StripeInvoiceQueueable implements Queueable, Database.AllowsCallout
                 inv.Status__c = (String) invoiceData.get('status') == 'paid'
                     ? 'Paid'
                     : invoiceData.get('status') == 'draft' ? 'Draft' : 'Awaiting Payment';
+                inv.Stripe_Invoice_URL__c = (String) invoiceData.get('hosted_invoice_url') != null
+                    ? (String) invoiceData.get('hosted_invoice_url')
+                    : null;
+                inv.Stripe_Invoice_PDF__c = (String) invoiceData.get('invoice_pdf') != null
+                    ? (String) invoiceData.get('invoice_pdf')
+                    : null;
 
                 StripeTriggerHandler.enableBypass('Invoice__c');
                 upsert inv Stripe_Invoice_ID__c;
