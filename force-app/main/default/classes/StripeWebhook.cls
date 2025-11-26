@@ -12,7 +12,12 @@ global without sharing class StripeWebhook {
         String eventType = (String) payload.get('type');
         System.debug('Event Type: ' + eventType);
 
-        if (eventType.equals('invoice.paid')) {
+        if (
+            eventType.equals('invoice.finalized') ||
+            eventType.equals('invoice.sent') ||
+            eventType.equals('invoice.paid') ||
+            eventType.equals('invoice.overdue')
+        ) {
             Map<String, Object> data = (Map<String, Object>) payload.get('data');
             Map<String, Object> objectData = (Map<String, Object>) data.get('object');
             String stripeInvoiceId = (String) objectData.get('id');

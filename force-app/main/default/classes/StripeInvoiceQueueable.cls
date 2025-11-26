@@ -25,9 +25,13 @@ public class StripeInvoiceQueueable implements Queueable, Database.AllowsCallout
 
                 Invoice__c inv = new Invoice__c();
                 inv.Stripe_Invoice_ID__c = (String) invoiceData.get('id');
-                inv.Status__c = (String) invoiceData.get('status') == 'paid'
-                    ? 'Paid'
-                    : invoiceData.get('status') == 'draft' ? 'Draft' : 'Awaiting Payment';
+                inv.Status__c = (String) invoiceData.get('status') == 'draft'
+                    ? 'Draft'
+                    : (String) invoiceData.get('status') == 'open'
+                          ? 'Awaiting Payment'
+                          : (String) invoiceData.get('status') == 'paid'
+                                ? 'Paid'
+                                : (String) invoiceData.get('status') == 'past_due' ? 'Overdue' : 'Awaiting Payment';
                 inv.Stripe_Invoice_URL__c = (String) invoiceData.get('hosted_invoice_url') != null
                     ? (String) invoiceData.get('hosted_invoice_url')
                     : null;

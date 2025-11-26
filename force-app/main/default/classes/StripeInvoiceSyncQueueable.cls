@@ -63,7 +63,7 @@ public class StripeInvoiceSyncQueueable implements Queueable, Database.AllowsCal
                     Map<String, String> params = new Map<String, String>{
                         'currency' => 'usd',
                         'customer' => inv.Contact__r.Stripe_Customer_ID__c,
-                        //'auto_advance' => 'true',
+                        'auto_advance' => 'true',
                         'number' => inv.Name,
                         'collection_method' => 'send_invoice',
                         'days_until_due' => '7',
@@ -92,7 +92,10 @@ public class StripeInvoiceSyncQueueable implements Queueable, Database.AllowsCal
                             'invoice' => inv.Stripe_Invoice_ID__c,
                             'amount' => String.valueOf(Integer.valueOf(inv.Amount__c * 100)), // Amount in cents
                             'currency' => 'usd',
-                            'description' => inv.Opportunity__r.Name
+                            'description' => inv.Opportunity__r.Name +
+                            ' - ' +
+                            inv.Invoice_Type__c +
+                            ' Invoice'
                         };
 
                         itemReq.setBody(encodeParams(itemParams));
