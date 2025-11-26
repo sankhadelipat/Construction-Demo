@@ -39,14 +39,12 @@ public class StripeCustomerSyncQueueable implements Queueable, Database.AllowsCa
             for (Contact con : contacts) {
                 HttpRequest req = new HttpRequest();
 
-                if (operation == 'CREATE') {
+                if (operation == 'CREATE' && con.Stripe_Customer_ID__c == null) {
                     req.setEndpoint(STRIPE_API_URL + '/customers');
                     req.setMethod('POST');
 
                     Map<String, String> params = new Map<String, String>{
-                        'name' => con.FirstName +
-                        ' ' +
-                        con.LastName,
+                        'name' => con.FirstName != null ? con.FirstName + ' ' + con.LastName : con.LastName,
                         'email' => con.Email,
                         'phone' => con.Phone,
                         'metadata[salesforce_contact_id]' => con.Id
@@ -73,9 +71,7 @@ public class StripeCustomerSyncQueueable implements Queueable, Database.AllowsCa
                     req.setMethod('POST');
 
                     Map<String, String> params = new Map<String, String>{
-                        'name' => con.FirstName +
-                        ' ' +
-                        con.LastName,
+                        'name' => con.FirstName != null ? con.FirstName + ' ' + con.LastName : con.LastName,
                         'email' => con.Email,
                         'phone' => con.Phone
                     };
