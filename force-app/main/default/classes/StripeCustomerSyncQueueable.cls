@@ -51,20 +51,18 @@ public class StripeCustomerSyncQueueable implements Queueable, Database.AllowsCa
                     };
 
                     if (con.MailingStreet != null || con.MailingCity != null) {
-                        Map<String, String> address = new Map<String, String>();
                         if (con.MailingStreet != null)
-                            address.put('line1', con.MailingStreet);
+                            params.put('address[line1]', con.MailingStreet);
                         if (con.MailingCity != null)
-                            address.put('city', con.MailingCity);
+                            params.put('address[city]', con.MailingCity);
                         if (con.MailingState != null)
-                            address.put('state', con.MailingState);
+                            params.put('address[state]', con.MailingState);
                         if (con.MailingPostalCode != null)
-                            address.put('postal_code', con.MailingPostalCode);
+                            params.put('address[postal_code]', con.MailingPostalCode);
                         if (con.MailingCountry != null)
-                            address.put('country', con.MailingCountry);
-
-                        params.put('address', JSON.serialize(address));
+                            params.put('address[country]', con.MailingCountry);
                     }
+                    
                     req.setBody(encodeParams(params));
                 } else if (operation == 'UPDATE' && con.Stripe_Customer_ID__c != null) {
                     req.setEndpoint(STRIPE_API_URL + '/customers/' + con.Stripe_Customer_ID__c);
